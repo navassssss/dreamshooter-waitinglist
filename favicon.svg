@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fac467"/>
+      <stop offset="100%" stop-color="#f5b546"/>
+    </linearGradient>
+  </defs>
+  <!-- Back Gold Card (tilted ~13.1 deg) -->
+  <rect x="22" y="10" width="72" height="72" rx="16" transform="rotate(13.1 58 46)" fill="url(#goldGrad)"/>
+  <!-- Front Navy Card -->
+  <rect x="6" y="17" width="72" height="72" rx="16" fill="#082658"/>
+  <!-- Center 4-point Sparkle Star -->
+  <path d="M 42 27 Q 42 53 68 53 Q 42 53 42 79 Q 42 53 16 53 Q 42 53 42 27 Z" fill="url(#goldGrad)"/>
+</svg>

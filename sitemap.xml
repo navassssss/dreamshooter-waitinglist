@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dreamshooter.grooci.com/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dreamshooter.grooci.com/og-image.png</image:loc>
+      <image:title>Dreamshooter — Smart Digital Photo Albums &amp; Client Gallery Platform for Photographers</image:title>
+      <image:caption>Interactive digital wedding albums, client galleries, AI photo discovery, and custom branding for professional photographers.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://dreamshooter.grooci.com/logo.png</image:loc>
+      <image:title>Dreamshooter Logo</image:title>
+      <image:caption>Dreamshooter official brand mark — by Grooci</image:caption>
+    </image:image>
+  </url>
+</urlset>

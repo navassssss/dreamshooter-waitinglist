@@ -1,0 +1,13 @@
+name = "dreamshooter-waitlist"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "."
+
+# Environment variables for Cloudflare Pages Functions
+[vars]
+ADMIN_PASSCODE = "admin"
+
+# Cloudflare KV binding for waitlist storage
+[[kv_namespaces]]
+binding = "WAITLIST_KV"
+id = "47b9ae158a544fd395e3bd08ed4aad64"
+preview_id = "47b9ae158a544fd395e3bd08ed4aad64"

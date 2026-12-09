@@ -1,0 +1,10 @@
+# Robots.txt for Dreamshooter
+# https://dreamshooter.grooci.com/
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+
+# Host & Sitemap
+Sitemap: https://dreamshooter.grooci.com/sitemap.xml

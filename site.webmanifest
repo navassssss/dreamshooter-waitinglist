@@ -1,0 +1,25 @@
+{
+  "name": "Dreamshooter — Smart Digital Photo Albums",
+  "short_name": "Dreamshooter",
+  "description": "Smart Digital Photo Albums & Client Gallery Platform for Professional Photographers",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1633",
+  "categories": ["photography", "business", "multimedia"],
+  "icons": [
+    {
+      "src": "/logo-mark.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

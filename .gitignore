@@ -1,0 +1,7 @@
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
+temp_check.js
+clean_admin_script.js
+Upload assets
