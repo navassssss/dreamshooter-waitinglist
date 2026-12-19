@@ -86,12 +86,24 @@ export async function onRequestPost(context) {
 
     // If Cloudflare KV is bound
     if (context.env && context.env.WAITLIST_KV) {
-      await context.env.WAITLIST_KV.put(`lead:${id}`, JSON.stringify(record));
-      
-      // Update index array
-      let index = await context.env.WAITLIST_KV.get("leads_index", { type: "json" }) || [];
+      const kv = context.env.WAITLIST_KV;
+      await kv.put(`lead:${id}`, JSON.stringify(record));
+
+      // Update index array and consolidated leads_all cache
+      const [indexRaw, allRaw] = await Promise.all([
+        kv.get("leads_index", { type: "json" }),
+        kv.get("leads_all", { type: "json" })
+      ]);
+      const index = Array.isArray(indexRaw) ? indexRaw : [];
       index.unshift(id);
-      await context.env.WAITLIST_KV.put("leads_index", JSON.stringify(index));
+
+      const allLeads = Array.isArray(allRaw) ? allRaw : [];
+      allLeads.unshift(record);
+
+      await Promise.all([
+        kv.put("leads_index", JSON.stringify(index)),
+        kv.put("leads_all", JSON.stringify(allLeads))
+      ]);
     }
 
     return jsonResponse({
@@ -116,13 +128,75 @@ export async function onRequestGet(context) {
     }
 
     if (context.env && context.env.WAITLIST_KV) {
-      const index = await context.env.WAITLIST_KV.get("leads_index", { type: "json" }) || [];
-      const entries = [];
-      for (const id of index) {
-        const item = await context.env.WAITLIST_KV.get(`lead:${id}`, { type: "json" });
-        if (item) entries.push(item);
+      const kv = context.env.WAITLIST_KV;
+      const [allRaw, indexRaw] = await Promise.all([
+        kv.get("leads_all", { type: "json" }),
+        kv.get("leads_index", { type: "json" })
+      ]);
+
+      const allLeads = Array.isArray(allRaw) ? allRaw : [];
+      const index = Array.isArray(indexRaw) ? indexRaw : [];
+
+      const byId = new Map();
+      for (const item of allLeads) {
+        if (item && item.id) byId.set(item.id, item);
       }
-      return jsonResponse({ success: true, count: entries.length, entries });
+
+      const missingIds = [];
+      const seenMissing = new Set();
+      for (const id of index) {
+        if (id && !byId.has(id) && !seenMissing.has(id)) {
+          seenMissing.add(id);
+          missingIds.push(id);
+        }
+      }
+
+      let syncedMore = false;
+      if (missingIds.length > 0) {
+        let fetched = [];
+        try {
+          // Bulk KV get (up to 100 keys per subrequest)
+          for (let i = 0; i < missingIds.length; i += 100) {
+            const chunkKeys = missingIds.slice(i, i + 100).map(id => `lead:${id}`);
+            const resultMap = await kv.get(chunkKeys, { type: "json" });
+            if (resultMap && typeof resultMap.forEach === "function") {
+              resultMap.forEach((val) => {
+                if (val && val.id) fetched.push(val);
+              });
+            }
+          }
+        } catch (bulkErr) {
+          // Fallback: parallel single gets capped safely below 50-subrequest limit
+          const batch = missingIds.slice(0, 35);
+          const items = await Promise.all(batch.map(id => kv.get(`lead:${id}`, { type: "json" })));
+          fetched = items.filter(item => item && item.id);
+          syncedMore = missingIds.length > 35;
+        }
+
+        for (const item of fetched) {
+          byId.set(item.id, item);
+        }
+
+        const ordered = [];
+        const added = new Set();
+        for (const id of index) {
+          if (id && byId.has(id) && !added.has(id)) {
+            ordered.push(byId.get(id));
+            added.add(id);
+          }
+        }
+        for (const [id, item] of byId.entries()) {
+          if (!added.has(id)) {
+            ordered.push(item);
+            added.add(id);
+          }
+        }
+
+        await kv.put("leads_all", JSON.stringify(ordered));
+        return jsonResponse({ success: true, count: ordered.length, entries: ordered, syncedMore });
+      }
+
+      return jsonResponse({ success: true, count: allLeads.length, entries: allLeads });
     }
 
     // If KV not yet bound, return empty array with guide note
@@ -153,10 +227,19 @@ export async function onRequestDelete(context) {
     }
 
     if (context.env && context.env.WAITLIST_KV) {
-      await context.env.WAITLIST_KV.delete(`lead:${id}`);
-      let index = await context.env.WAITLIST_KV.get("leads_index", { type: "json" }) || [];
-      index = index.filter(x => x !== id);
-      await context.env.WAITLIST_KV.put("leads_index", JSON.stringify(index));
+      const kv = context.env.WAITLIST_KV;
+      const [indexRaw, allRaw] = await Promise.all([
+        kv.get("leads_index", { type: "json" }),
+        kv.get("leads_all", { type: "json" })
+      ]);
+      const index = (Array.isArray(indexRaw) ? indexRaw : []).filter(x => x !== id);
+      const allLeads = (Array.isArray(allRaw) ? allRaw : []).filter(item => item && item.id !== id);
+
+      await Promise.all([
+        kv.delete(`lead:${id}`),
+        kv.put("leads_index", JSON.stringify(index)),
+        kv.put("leads_all", JSON.stringify(allLeads))
+      ]);
     }
 
     return jsonResponse({ success: true, deletedId: id });
