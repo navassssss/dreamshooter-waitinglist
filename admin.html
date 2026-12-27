@@ -6,355 +6,387 @@
 <meta name="color-scheme" content="light" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="googlebot" content="noindex, nofollow" />
-<title>Dreamshooter — Lead Management CRM</title>
+<title>Dreamshooter CRM</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fac467'/%3E%3Cstop offset='100%25' stop-color='%23f5b546'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='22' y='10' width='72' height='72' rx='16' transform='rotate(13.1 58 46)' fill='url(%23g)'/%3E%3Crect x='6' y='17' width='72' height='72' rx='16' fill='%23082658'/%3E%3Cpath d='M 42 27 Q 42 53 68 53 Q 42 53 42 79 Q 42 53 16 53 Q 42 53 42 27 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/logo-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{
-  color-scheme: light;
-  --bg:#ffffff; --bg-soft:#faf8f2; --dim:#5b6478; --border:#e7e2d4;
-  --accent:#b98a12; --navy:#0a1633; --gold:#c9a227; --gold-bright:#e9bc45; --gold-soft:#f6e7bd;
-  --gold-hover:#bb971f;
+  --bg:#f6f5f0;
+  --surface:#ffffff;
+  --surface-soft:#faf9f6;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --border:#e5e2d9;
+  --navy:#0a1633;
+  --gold:#c9a227;
+  --gold-dark:#b38b15;
+  --gold-soft:#fbf4df;
+  --green:#16a34a;
+  --green-soft:#ecfdf5;
+  --blue:#2563eb;
+  --blue-soft:#eff6ff;
+  --purple:#7c3aed;
+  --purple-soft:#f5f3ff;
+  --amber:#d97706;
+  --amber-soft:#fffbeb;
+  --red:#dc2626;
+  --red-soft:#fef2f2;
+  --radius:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;font-family:"Poppins",ui-sans-serif,system-ui,sans-serif;background:var(--bg-soft);color:var(--navy);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
-svg.ic{width:1.15rem;height:1.15rem;flex:none}
-svg.ic.sm{width:.95rem;height:.95rem}
+body{margin:0;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 
-/* HEADER */
-header.admin-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
-.admin-bar-in{display:flex;min-height:3.85rem;align-items:center;justify-content:space-between;gap:.5rem;max-width:88rem;margin:0 auto;padding:.45rem 1.25rem}
-.logo{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:inherit;min-width:0}
-.logo-img{height:28px;width:auto;display:block;object-fit:contain}
-.logo-pill{display:inline-block;padding:.18rem .5rem;border-radius:999px;background:var(--gold-soft);color:var(--accent);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;flex:none}
-.head-actions{display:flex;align-items:center;gap:.45rem;flex:none}
+/* TOP NAVBAR */
+header.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:84rem;margin:0 auto;padding:.65rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--navy)}
+.brand img{height:28px;width:auto;display:block}
+.brand-badge{font-size:11px;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:var(--gold-soft);color:var(--gold-dark);letter-spacing:.04em;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:.5rem}
 
-.main-view{flex:1;max-width:88rem;width:100%;margin:0 auto;padding:1.25rem 1.25rem 3rem}
-.card{background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 16px 36px -26px rgba(10,22,51,.18);overflow:hidden}
+.wrap{max-width:84rem;width:100%;margin:0 auto;padding:1.25rem 1.25rem 4rem;flex:1}
 
-/* AUTH */
-.auth-box{max-width:26rem;margin:3rem auto;text-align:center;padding:2.5rem 1.75rem;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:0 24px 48px -24px rgba(10,22,51,.2)}
-.lock-icon{width:3.75rem;height:3.75rem;margin:0 auto 1.15rem;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--gold-soft);color:var(--accent)}
-.auth-box h2{margin:0 0 .4rem;font-size:1.3rem;font-weight:700}
-.auth-box p{margin:0 0 1.5rem;font-size:13px;color:var(--dim);line-height:1.5}
-.input{height:2.85rem;border-radius:999px;border:1.5px solid var(--border);background:#fff;padding:0 1.15rem;font-size:14px;outline:none;width:100%;font-family:inherit;transition:border-color .2s}
-.input:focus{border-color:var(--gold)}
-.btn-gold{display:inline-flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.35rem;border-radius:999px;background:var(--gold);border:none;padding:0 1.05rem;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:inherit;transition:all .18s;white-space:nowrap}
-.btn-gold:hover{background:var(--gold-hover)}
-.auth-err{color:#dc2626;font-size:12.5px;font-weight:600;margin-top:.65rem}
-.btn-link{background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:inherit;padding:.25rem 0;text-decoration:underline;font-family:inherit}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:2.4rem;padding:0 .95rem;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:#cbd5e1;background:var(--surface-soft)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#162447}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--gold-dark)}
+.btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wa:hover{background:#15803d}
+.btn.call{background:var(--blue-soft);border-color:#bfdbfe;color:var(--blue)}
+.btn.call:hover{background:#dbeafe}
+.btn.danger{background:var(--surface);border-color:#fecaca;color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.icon-only{width:2.4rem;padding:0}
+.btn svg{width:1rem;height:1rem;flex:none}
 
-/* KPI ROW */
-.kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1rem}
-.kpi-card.kpi-due{grid-column:span 2}
-@media(min-width:900px){.kpi-row{grid-template-columns:repeat(5,1fr)}.kpi-card.kpi-due{grid-column:auto}}
-.kpi-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;box-shadow:0 6px 18px -14px rgba(10,22,51,.1)}
-.kpi-card .lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.kpi-card .val{font-size:1.55rem;font-weight:800;color:var(--navy);margin:.2rem 0 0;line-height:1.15}
-.kpi-card .sub{font-size:11.5px;color:var(--accent);font-weight:500;margin-top:.25rem;display:block}
+/* AUTH CARD */
+.auth-card{max-width:25rem;margin:4rem auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2.25rem 1.75rem;text-align:center;box-shadow:0 20px 50px -24px rgba(15,23,42,.15)}
+.auth-ico{width:3.5rem;height:3.5rem;margin:0 auto 1rem;border-radius:16px;background:var(--gold-soft);color:var(--gold-dark);display:flex;align-items:center;justify-content:center}
+.auth-card h1{margin:0 0 .35rem;font-size:1.3rem;font-weight:800;color:var(--navy)}
+.auth-card p{margin:0 0 1.4rem;font-size:13.5px;color:var(--muted);line-height:1.5}
+.inp{width:100%;height:2.75rem;padding:0 1rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s}
+.inp:focus{border-color:var(--gold)}
+.auth-err{margin:.65rem 0 0;color:var(--red);font-size:12.5px;font-weight:600}
 
-/* STAGE TABS (HORIZONTAL SCROLL ON MOBILE) */
-.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.85rem}
-.stage-tabs{display:flex;align-items:center;gap:.4rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.15rem 0;flex:1;min-width:0}
-.stage-tabs::-webkit-scrollbar{display:none}
-.stage-tab{display:inline-flex;align-items:center;gap:.35rem;min-height:2.25rem;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--dim);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none;transition:all .16s}
-.stage-tab:hover{border-color:var(--gold);color:var(--navy)}
-.stage-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.stage-tab .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:999px;background:rgba(0,0,0,.06);font-size:10.5px;font-weight:700}
-.stage-tab.active .cnt{background:rgba(255,255,255,.2);color:#fff}
+/* COMPACT STATS STRIP */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.stat-box .s-lbl{font-size:11.5px;font-weight:600;color:var(--muted)}
+.stat-box .s-val{font-size:1.25rem;font-weight:800;color:var(--navy);line-height:1.2;margin-top:.1rem}
+.stat-box .s-sub{font-size:11px;color:var(--gold-dark);font-weight:600}
+@media(max-width:768px){
+  .stats-strip{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .stat-box{padding:.65rem .8rem}
+  .stat-box .s-val{font-size:1.1rem}
+}
 
-.view-toggle{display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:999px;padding:.18rem;flex:none}
-.view-btn{border:none;background:transparent;padding:.32rem .75rem;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);cursor:pointer;font-family:inherit;white-space:nowrap}
-.view-btn.active{background:var(--gold);color:#fff}
+/* PIPELINE TABS + VIEW SWITCH */
+.nav-strip{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}
+.tabs-scroll{display:flex;align-items:center;gap:.35rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.1rem 0;flex:1;min-width:0}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tab-pill{display:inline-flex;align-items:center;gap:.35rem;height:2.15rem;padding:0 .8rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none;transition:all .15s}
+.tab-pill:hover{color:var(--ink);border-color:#cbd5e1}
+.tab-pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab-pill .badge{padding:.08rem .4rem;border-radius:999px;background:rgba(15,23,42,.06);font-size:11px;font-weight:700}
+.tab-pill.active .badge{background:rgba(255,255,255,.2);color:#fff}
 
-/* TOOLBAR */
-.toolbar{display:flex;flex-direction:column;gap:.65rem;padding:1rem 1.15rem;border-bottom:1px solid var(--border);background:#fff}
-@media(min-width:960px){.toolbar{flex-direction:row;align-items:center;justify-content:space-between}}
-.search-box{position:relative;flex:1;min-width:0}
-.search-box svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--dim)}
-.search-box input{width:100%;height:2.55rem;padding-left:2.45rem;padding-right:.9rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);font-size:13px;outline:none;font-family:inherit}
-.search-box input:focus{border-color:var(--gold);background:#fff}
-.filter-row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-.select{height:2.45rem;line-height:2.45rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);padding:0 .85rem;font-size:12.5px;outline:none;cursor:pointer;font-family:inherit;color:var(--navy);vertical-align:middle}
-.btn{display:inline-flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.35rem;border-radius:999px;border:1px solid var(--border);padding:0 .9rem;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .16s;text-decoration:none;font-family:inherit;background:#fff;color:var(--navy);white-space:nowrap}
-.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn.soft{background:var(--bg-soft);color:var(--navy)}
-.btn.soft:hover{border-color:var(--gold)}
-.btn.danger{background:#fff;color:#dc2626;border-color:#fca5a5}
-.btn.danger:hover{background:#fee2e2}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.18rem;flex:none}
+.seg-btn{border:none;background:transparent;height:1.95rem;padding:0 .75rem;border-radius:9px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+.seg-btn.active{background:var(--gold-soft);color:var(--gold-dark)}
+
+/* MAIN PANEL */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 30px -20px rgba(15,23,42,.12);overflow:visible}
+
+/* SEARCH & CLEAN CONTROLS */
+.controls{padding:.85rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;position:relative}
+.search-wrap{position:relative;flex:1;min-width:12rem}
+.search-wrap svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--muted);width:1rem;height:1rem;pointer-events:none}
+.search-wrap input{width:100%;height:2.4rem;padding:0 .85rem 0 2.3rem;border-radius:12px;border:1px solid var(--border);background:var(--surface-soft);font-family:inherit;font-size:13px;color:var(--ink);outline:none}
+.search-wrap input:focus{background:var(--surface);border-color:var(--gold)}
+
+.filters-drawer{display:none;padding:.85rem 1rem;background:var(--surface-soft);border-bottom:1px solid var(--border);gap:.6rem;flex-wrap:wrap;align-items:center}
+.filters-drawer.open{display:flex}
+
+/* CUSTOM CLEAN SELECT (PERFECT VERTICAL ALIGNMENT) */
+.sel{
+  appearance:none;-webkit-appearance:none;
+  height:2.3rem;padding:0 2rem 0 .8rem;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .6rem center;
+  font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;outline:none
+}
+.sel:focus{border-color:var(--gold)}
+
+/* MORE MENU DROPDOWN */
+.menu-wrap{position:relative}
+.menu-pop{position:absolute;right:0;top:calc(100% + .4rem);width:12.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px -12px rgba(15,23,42,.2);padding:.35rem;z-index:50;display:none;flex-direction:column}
+.menu-pop.open{display:flex}
+.menu-item{display:flex;align-items:center;gap:.55rem;padding:.55rem .75rem;border-radius:9px;border:none;background:none;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.menu-item:hover{background:var(--surface-soft)}
+.menu-item.danger{color:var(--red)}
 
 /* BULK BAR */
-.bulk-bar{display:none;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.7rem 1.15rem;background:#fefce8;border-bottom:1px solid #fde047;font-size:12.5px}
+.bulk-bar{display:none;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.65rem 1rem;background:var(--gold-soft);border-bottom:1px solid #f0dc9c;font-size:13px}
 .bulk-bar.show{display:flex}
 
-/* DESKTOP TABLE vs MOBILE CARDS */
-.table-wrap{overflow-x:auto}
-.mobile-cards{display:none;padding:.75rem;flex-direction:column;gap:.65rem;background:#faf8f2}
+/* DESKTOP TABLE */
+.table-box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{background:var(--surface-soft);border-bottom:1px solid var(--border);padding:.7rem .95rem;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td{padding:.75rem .95rem;border-bottom:1px solid #f1efe8;vertical-align:middle}
+tr.lead-row{cursor:pointer;transition:background .12s}
+tr.lead-row:hover td{background:#faf8f3}
+
+/* MOBILE CARDS */
+.cards-box{display:none;padding:.75rem;flex-direction:column;gap:.6rem;background:var(--bg)}
 @media(max-width:860px){
-  .table-wrap{display:none !important}
-  .mobile-cards.active-view{display:flex}
+  .table-box{display:none !important}
+  .cards-box.active-view{display:flex}
 }
 @media(min-width:861px){
-  .mobile-cards{display:none !important}
+  .cards-box{display:none !important}
 }
 
-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
-th{background:#faf8f2;border-bottom:1px solid var(--border);padding:.75rem .9rem;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-td{padding:.8rem .9rem;border-bottom:1px solid #f2eee3;vertical-align:middle}
-tr:hover td{background:#faf8f2}
+.lead-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:.9rem;display:flex;flex-direction:column;gap:.65rem;box-shadow:0 2px 8px -4px rgba(15,23,42,.06);cursor:pointer}
+.lead-card:active{transform:scale(.995)}
+.lc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.lc-identity{display:flex;align-items:center;gap:.65rem;min-width:0}
+.avatar{width:2.3rem;height:2.3rem;border-radius:12px;background:var(--gold-soft);color:var(--gold-dark);font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lc-name{font-weight:700;font-size:14px;color:var(--navy);line-height:1.25}
+.lc-sub{font-size:12px;color:var(--muted);margin-top:.1rem}
+.lc-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem}
+.lc-btn{height:2.3rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;text-decoration:none;cursor:pointer;padding:0 .75rem}
+.lc-btn.wa{background:var(--green-soft);border-color:#bbf7d0;color:var(--green)}
+.lc-btn.call{background:var(--blue-soft);border-color:#bfdbfe;color:var(--blue)}
+.lc-meta{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);padding-top:.45rem;border-top:1px solid #f1efe8}
 
-.avatar{display:inline-flex;width:2.2rem;height:2.2rem;align-items:center;justify-content:center;border-radius:999px;background:var(--gold-soft);color:var(--accent);font-weight:700;font-size:12px;flex:none}
-.name-box{display:flex;align-items:center;gap:.65rem;min-width:0}
-.name{font-weight:600;color:var(--navy);cursor:pointer;word-break:break-word}
-.name:hover{color:var(--accent);text-decoration:underline}
-.sub-txt{font-size:11.5px;color:var(--dim);word-break:break-word}
+/* STAGE PILLS */
+.stage-pill{display:inline-flex;align-items:center;height:1.7rem;padding:0 .65rem;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.st-New{background:var(--blue-soft);color:var(--blue);border-color:#bfdbfe}
+.st-Contacted{background:var(--amber-soft);color:var(--amber);border-color:#fde68a}
+.st-Demo{background:var(--purple-soft);color:var(--purple);border-color:#ddd6fe}
+.st-Onboarded{background:var(--green-soft);color:var(--green);border-color:#bbf7d0}
+.st-Not-Interested{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 
-/* MOBILE LEAD CARD */
-.m-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.9rem;box-shadow:0 4px 12px -8px rgba(10,22,51,.12);display:flex;flex-direction:column;gap:.65rem}
-.m-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
-.m-card-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
-.m-act-btn{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-height:2.35rem;border-radius:10px;border:1px solid var(--border);background:var(--bg-soft);color:var(--navy);font-size:11.5px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
-.m-act-btn.wa{background:#dcfce7;color:#15803d;border-color:#86efac}
-.m-act-btn.call{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-.m-card-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding-top:.45rem;border-top:1px solid #f2eee3}
-
-/* PILLS & BADGES */
-.act-pill{display:inline-flex;align-items:center;gap:.25rem;padding:.24rem .55rem;border-radius:999px;font-size:11.5px;font-weight:600;text-decoration:none;border:1px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;font-family:inherit}
-.act-pill.wa{background:#dcfce7;color:#15803d;border-color:#86efac}
-.act-pill.wa:hover{background:#22c55e;color:#fff}
-.act-pill.call{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-.act-pill.call:hover{background:#2563eb;color:#fff}
-
-.stage-select{height:2rem;line-height:2rem;border-radius:999px;border:1px solid var(--border);padding:0 .65rem;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;outline:none;vertical-align:middle}
-.st-New{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-.st-Contacted{background:#fefce8;color:#a16207;border-color:#fde047}
-.st-Demo{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
-.st-Onboarded{background:#dcfce7;color:#15803d;border-color:#86efac}
-.st-Not-Interested{background:#f3f4f6;color:#4b5563;border-color:#d1d5db}
-
-.prio-badge{display:inline-block;padding:.1rem .45rem;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-left:.3rem;vertical-align:middle}
-.prio-VIP{background:#fef08a;color:#854d0e;border:1px solid #facc15}
-.prio-High{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
-.tag-chip{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:10.5px;font-weight:600;background:#f3f4f6;color:#374151;margin:.15rem .2rem 0 0}
-
-.followup-pill{display:inline-flex;align-items:center;gap:.2rem;padding:.18rem .5rem;border-radius:999px;font-size:11px;font-weight:600;background:#f3f4f6;color:var(--dim)}
-.followup-pill.overdue{background:#fee2e2;color:#b91c1c}
-.followup-pill.today{background:#fef3c7;color:#b45309}
-.note-preview{max-width:14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--dim);margin-top:.2rem}
-
-.del-btn{background:none;border:none;color:#9ca3af;cursor:pointer;padding:.35rem .45rem;border-radius:8px;font-size:13px}
-.del-btn:hover{color:#dc2626;background:#fee2e2}
+.prio-dot{display:inline-block;padding:.1rem .45rem;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;margin-left:.35rem}
+.prio-VIP{background:#fef08a;color:#854d0e}
+.prio-High{background:#fee2e2;color:#b91c1c}
+.tag-mini{display:inline-block;padding:.1rem .45rem;border-radius:6px;font-size:10.5px;font-weight:600;background:#f1f5f9;color:#475569;margin:.2rem .2rem 0 0}
+.due-badge{display:inline-flex;align-items:center;gap:.25rem;padding:.15rem .5rem;border-radius:8px;font-size:11px;font-weight:600;background:#f1f5f9;color:var(--muted)}
+.due-badge.overdue{background:var(--red-soft);color:var(--red)}
+.due-badge.today{background:var(--amber-soft);color:var(--amber)}
 
 /* KANBAN */
-.kanban-wrap{display:none;padding:1rem;overflow-x:auto;background:#faf8f2;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.kanban-wrap{display:none;padding:1rem;overflow-x:auto;background:var(--bg);-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
 .kanban-wrap.show{display:block}
 .kanban-grid{display:grid;grid-template-columns:repeat(5,minmax(265px,1fr));gap:.85rem;align-items:start}
-.kanban-col{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.75rem;min-height:18rem;scroll-snap-align:start}
-.kanban-col-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.6rem;margin-bottom:.6rem;border-bottom:1px solid var(--border);font-size:12.5px;font-weight:700}
-.kanban-list{display:flex;flex-direction:column;gap:.55rem;min-height:12rem}
-.kanban-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:.75rem;cursor:pointer}
-.kanban-card:hover{border-color:var(--gold)}
-.kanban-card .kc-name{font-weight:700;font-size:13px;color:var(--navy)}
-.kanban-card .kc-meta{font-size:11.5px;color:var(--dim);margin-top:.18rem}
-.kanban-card .kc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem;gap:.35rem;flex-wrap:wrap}
+.k-col{background:var(--surface-soft);border:1px solid var(--border);border-radius:16px;padding:.7rem;min-height:20rem;scroll-snap-align:start}
+.k-head{display:flex;align-items:center;justify-content:space-between;padding:.25rem .25rem .6rem;font-size:12.5px;font-weight:700}
+.k-list{display:flex;flex-direction:column;gap:.55rem}
+.k-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.75rem;cursor:pointer;box-shadow:0 2px 6px -3px rgba(15,23,42,.08)}
+.k-card:hover{border-color:var(--gold)}
 
-/* PAGINATION & FOOTER */
-.foot-bar{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.15rem;background:#faf8f2;border-top:1px solid var(--border);font-size:12px;color:var(--dim);flex-wrap:wrap;gap:.65rem}
-.pager{display:flex;align-items:center;gap:.4rem}
+/* FOOTER & PAGINATION */
+.panel-foot{padding:.85rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;font-size:12.5px;color:var(--muted);background:var(--surface)}
+.pager{display:flex;align-items:center;gap:.35rem}
 
-.empty-view{padding:3.5rem 1.5rem;text-align:center;color:var(--dim)}
-.empty-view h3{margin:0 0 .35rem;color:var(--navy)}
-.cf-box{margin:1rem 1.15rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px;padding:1.15rem;color:#0369a1;font-size:13px}
+.empty-box{padding:3.5rem 1.5rem;text-align:center;color:var(--muted)}
+.empty-box h3{margin:.5rem 0 .25rem;color:var(--navy);font-size:1rem}
 
-/* SLIDE-OVER DRAWER & MODAL */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(10,22,51,.5);backdrop-filter:blur(2px);z-index:80;display:none;justify-content:flex-end}
-.drawer-backdrop.open{display:flex}
-.drawer-panel{width:100%;max-width:34rem;height:100dvh;background:#fff;box-shadow:-12px 0 40px rgba(10,22,51,.22);display:flex;flex-direction:column;overflow:hidden}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:var(--bg-soft);flex:none}
-.drawer-head h3{margin:0;font-size:1.05rem;font-weight:700}
-.drawer-body{flex:1;overflow-y:auto;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;-webkit-overflow-scrolling:touch}
-.drawer-foot{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.9rem 1.25rem calc(.9rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--bg-soft);flex:none}
+/* LEAD DETAIL DRAWER (CALM, MODERN, STEPPER-FIRST) */
+.backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);z-index:80;display:none;justify-content:flex-end}
+.backdrop.open{display:flex}
+.drawer{width:100%;max-width:32rem;height:100dvh;background:var(--surface);box-shadow:-12px 0 40px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden}
+.drawer-top{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:var(--surface)}
+.drawer-scroll{flex:1;overflow-y:auto;padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:1.1rem;-webkit-overflow-scrolling:touch}
+.drawer-bottom{padding:.85rem 1.25rem calc(.85rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.65rem;background:var(--surface-soft)}
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(10,22,51,.52);backdrop-filter:blur(2px);z-index:90;display:none;align-items:center;justify-content:center;padding:.75rem}
-.modal-backdrop.open{display:flex}
-.modal-card{width:100%;max-width:32rem;max-height:92dvh;background:#fff;border-radius:20px;border:1px solid var(--border);box-shadow:0 24px 60px rgba(10,22,51,.28);display:flex;flex-direction:column;overflow:hidden}
+/* STAGE STEPPER PILLS INSIDE DRAWER */
+.stepper{display:flex;flex-wrap:wrap;gap:.4rem}
+.step-btn{padding:.42rem .75rem;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .12s}
+.step-btn.active.st-New{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.step-btn.active.st-Contacted{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.step-btn.active.st-Demo{background:var(--purple-soft);color:var(--purple);border-color:var(--purple)}
+.step-btn.active.st-Onboarded{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.step-btn.active.st-Not-Interested{background:#e2e8f0;color:#334155;border-color:#64748b}
 
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
-.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:.28rem}
-.field input,.field select,.field textarea{width:100%;padding:.58rem .8rem;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--navy);outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.field textarea{min-height:4.75rem;resize:vertical}
+.section-lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;display:block}
+.quick-row{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{padding:.32rem .7rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-soft);font-family:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none}
+.chip:hover{border-color:var(--gold);background:var(--gold-soft)}
 
-.quick-chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.35rem}
-.chip-btn{padding:.28rem .65rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);font-size:11.5px;font-weight:600;color:var(--navy);cursor:pointer;font-family:inherit;text-decoration:none}
-.chip-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+.fld label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:.25rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.55rem .8rem;border-radius:10px;border:1.5px solid var(--border);font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld textarea{min-height:4.5rem;resize:vertical}
 
-.activity-list{display:flex;flex-direction:column;gap:.45rem;max-height:10rem;overflow-y:auto;padding:.6rem;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px}
-.activity-item{font-size:12px;line-height:1.4;border-left:2px solid var(--gold);padding-left:.5rem}
-.activity-item .at{font-size:10.5px;color:var(--dim);display:block}
+details.more-details{border:1px solid var(--border);border-radius:14px;padding:.75rem 1rem;background:var(--surface-soft)}
+details.more-details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.more-details summary::-webkit-details-marker{display:none}
+details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
 
-.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(10,22,51,.3);z-index:120;display:none;white-space:nowrap}
+.timeline{display:flex;flex-direction:column;gap:.5rem;max-height:10rem;overflow-y:auto}
+.tl-item{font-size:12.5px;padding-left:.65rem;border-left:2px solid var(--gold);line-height:1.4}
+.tl-item span{display:block;font-size:11px;color:var(--muted)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);z-index:90;display:none;align-items:center;justify-content:center;padding:.75rem}
+.modal-bg.open{display:flex}
+.modal-box{width:100%;max-width:30rem;max-height:90dvh;background:var(--surface);border-radius:20px;border:1px solid var(--border);box-shadow:0 24px 60px rgba(15,23,42,.25);display:flex;flex-direction:column;overflow:hidden}
+
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.65rem 1.25rem;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(15,23,42,.28);z-index:120;display:none;white-space:nowrap}
 .toast.show{display:block}
 
 @media(max-width:640px){
-  .admin-bar-in{padding:.45rem .85rem}
-  .logo-img{height:24px}
-  .main-view{padding:.85rem .75rem 3rem}
+  .topbar-in{padding:.55rem .85rem}
+  .brand img{height:24px}
+  .wrap{padding:.85rem .75rem 4rem}
   .hide-sm{display:none !important}
-  .kpi-card{padding:.8rem .9rem}
-  .kpi-card .val{font-size:1.3rem}
-  .stage-bar{flex-direction:column;align-items:stretch}
-  .view-toggle{align-self:flex-start}
+  .nav-strip{gap:.45rem}
 }
 </style>
 </head>
 <body>
 
-<header class="admin-bar">
-  <div class="admin-bar-in">
-    <a href="index.html" class="logo" aria-label="Dreamshooter CRM home">
-      <img src="logo.png" alt="Dreamshooter CRM" class="logo-img" width="140" height="28" />
-      <span class="logo-pill">CRM</span>
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="index.html" class="brand" aria-label="Dreamshooter CRM">
+      <img src="logo.png" alt="Dreamshooter" width="130" height="28" />
+      <span class="brand-badge">CRM</span>
     </a>
-    <div class="head-actions">
-      <button type="button" class="btn-gold" id="addLeadBtn" style="display:none">+ Add Lead</button>
-      <a href="https://dreamshooter.grooci.com/" target="_blank" rel="noreferrer" class="btn soft hide-sm">Live App ↗</a>
+    <div class="top-actions">
+      <button type="button" class="btn gold" id="addLeadBtn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add Lead
+      </button>
+      <a href="https://dreamshooter.grooci.com/" target="_blank" rel="noreferrer" class="btn hide-sm">Open App ↗</a>
       <button type="button" class="btn danger" id="logoutBtn" style="display:none">Lock</button>
     </div>
   </div>
 </header>
 
-<main class="main-view">
+<main class="wrap">
   <!-- AUTH SCREEN -->
-  <div class="auth-box" id="authBox">
-    <div class="lock-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>
+  <div class="auth-card" id="authBox">
+    <div class="auth-ico">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     </div>
-    <h2>Dreamshooter CRM</h2>
-    <p>Enter your admin passcode to manage leads, pipeline revenue, follow-ups, and notes.</p>
+    <h1>Dreamshooter CRM</h1>
+    <p>Sign in with your admin passcode to view and follow up with photography studio leads.</p>
     <form id="authForm" style="display:grid;gap:.75rem">
-      <div style="position:relative;display:flex;align-items:center;width:100%">
-        <input type="password" class="input" id="authInput" placeholder="Enter admin passcode" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" style="padding-right:2.85rem;width:100%" required />
-        <button type="button" id="togglePwBtn" style="position:absolute;right:.65rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:.35rem;font-size:1.15rem;color:var(--dim);line-height:1" title="Show or hide passcode" aria-label="Show or hide passcode">👁️</button>
+      <div style="position:relative">
+        <input type="password" class="inp" id="authInput" placeholder="Admin passcode" autocomplete="current-password" style="padding-right:2.75rem" required />
+        <button type="button" id="togglePwBtn" style="position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);padding:.3rem" aria-label="Toggle passcode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>
-      <button type="submit" class="btn-gold" style="width:100%;height:2.85rem">Unlock CRM Portal</button>
+      <button type="submit" class="btn gold" style="height:2.75rem;width:100%">Unlock CRM</button>
       <p class="auth-err" id="authErr" style="display:none"></p>
     </form>
   </div>
 
-  <!-- CRM DASHBOARD -->
+  <!-- CRM WORKSPACE -->
   <div id="dashBox" style="display:none">
-    <!-- KPIs -->
-    <div class="kpi-row">
-      <div class="kpi-card">
-        <span class="lbl">Total Leads</span>
-        <p class="val" id="kpiTotal">0</p>
-        <span class="sub" id="kpiNewSub">0 new to contact</span>
+    <!-- COMPACT STATS STRIP -->
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div><div class="s-lbl">Total Leads</div><div class="s-val" id="kpiTotal">0</div><div class="s-sub" id="kpiNewSub">0 new</div></div>
       </div>
-      <div class="kpi-card">
-        <span class="lbl">Active Pipeline</span>
-        <p class="val" id="kpiActive">0</p>
-        <span class="sub" id="kpiActiveSub">Contacted + Demo</span>
+      <div class="stat-box">
+        <div><div class="s-lbl">In Progress</div><div class="s-val" id="kpiActive">0</div><div class="s-sub" id="kpiActiveSub">Contacted · Demo</div></div>
       </div>
-      <div class="kpi-card">
-        <span class="lbl">Pipeline Value</span>
-        <p class="val" id="kpiPipeVal">₹0</p>
-        <span class="sub" id="kpiWonVal">₹0 onboarded</span>
+      <div class="stat-box">
+        <div><div class="s-lbl">Pipeline Value</div><div class="s-val" id="kpiPipeVal">₹0</div><div class="s-sub" id="kpiWonVal">₹0 won</div></div>
       </div>
-      <div class="kpi-card">
-        <span class="lbl">Onboarded</span>
-        <p class="val" id="kpiOnboarded">0</p>
-        <span class="sub" id="kpiConvSub">0% conversion</span>
-      </div>
-      <div class="kpi-card kpi-due">
-        <span class="lbl">Follow-ups Due</span>
-        <p class="val" id="kpiDue">0</p>
-        <span class="sub" id="kpiDueSub">Action needed today</span>
+      <div class="stat-box">
+        <div><div class="s-lbl">Due / Onboarded</div><div class="s-val" id="kpiDue">0 <span style="font-size:.85rem;font-weight:600;color:var(--green)" id="kpiOnbInline">/ 0 won</span></div><div class="s-sub" id="kpiDueSub">Follow-ups due</div></div>
       </div>
     </div>
 
     <!-- STAGE TABS + VIEW SWITCH -->
-    <div class="stage-bar">
-      <div class="stage-tabs" id="stageTabs">
-        <button type="button" class="stage-tab active" data-stage="">All <span class="cnt" id="cntAll">0</span></button>
-        <button type="button" class="stage-tab" data-stage="New">New <span class="cnt" id="cntNew">0</span></button>
-        <button type="button" class="stage-tab" data-stage="Contacted">Contacted <span class="cnt" id="cntContacted">0</span></button>
-        <button type="button" class="stage-tab" data-stage="Demo">Demo <span class="cnt" id="cntDemo">0</span></button>
-        <button type="button" class="stage-tab" data-stage="Onboarded">Onboarded <span class="cnt" id="cntOnboarded">0</span></button>
-        <button type="button" class="stage-tab" data-stage="Not Interested">Not Interested <span class="cnt" id="cntNotInt">0</span></button>
-        <button type="button" class="stage-tab" data-stage="__DUE__">⏰ Due <span class="cnt" id="cntDue">0</span></button>
+    <div class="nav-strip">
+      <div class="tabs-scroll" id="stageTabs">
+        <button type="button" class="tab-pill active" data-stage="">All <span class="badge" id="cntAll">0</span></button>
+        <button type="button" class="tab-pill" data-stage="New">New <span class="badge" id="cntNew">0</span></button>
+        <button type="button" class="tab-pill" data-stage="Contacted">Contacted <span class="badge" id="cntContacted">0</span></button>
+        <button type="button" class="tab-pill" data-stage="Demo">Demo <span class="badge" id="cntDemo">0</span></button>
+        <button type="button" class="tab-pill" data-stage="Onboarded">Onboarded <span class="badge" id="cntOnboarded">0</span></button>
+        <button type="button" class="tab-pill" data-stage="Not Interested">Archived <span class="badge" id="cntNotInt">0</span></button>
+        <button type="button" class="tab-pill" data-stage="__DUE__">Due Today <span class="badge" id="cntDue">0</span></button>
       </div>
-      <div class="view-toggle">
-        <button type="button" class="view-btn active" id="viewTableBtn">List</button>
-        <button type="button" class="view-btn" id="viewKanbanBtn">Kanban</button>
+      <div class="seg">
+        <button type="button" class="seg-btn active" id="viewTableBtn">List</button>
+        <button type="button" class="seg-btn" id="viewKanbanBtn">Board</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="toolbar">
-        <div class="search-box">
-          <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="searchInput" placeholder="Search name, studio, phone, IG, tag, notes..." />
+    <div class="panel">
+      <!-- CLEAN SEARCH & COLLAPSIBLE FILTERS -->
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search name, studio, phone, @instagram, tag..." />
         </div>
-        <div class="filter-row">
-          <select class="select" id="catFilter">
-            <option value="">All Categories</option>
-            <option value="Wedding Photographer">Wedding Photographer</option>
-            <option value="Event Photographer">Event Photographer</option>
-            <option value="Portrait Photographer">Portrait Photographer</option>
-            <option value="Commercial Photographer">Commercial Photographer</option>
-            <option value="Photography Studio">Photography Studio</option>
-            <option value="Freelance Creator">Freelance Creator</option>
-          </select>
-          <select class="select" id="prioFilter">
-            <option value="">All Priorities</option>
-            <option value="VIP">VIP</option>
-            <option value="High">High</option>
-            <option value="Normal">Normal</option>
-          </select>
-          <select class="select" id="sortSelect">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="followup">Follow-up Due</option>
-            <option value="value">Highest Value</option>
-            <option value="name">Name (A–Z)</option>
-          </select>
-          <button type="button" class="btn soft" id="importCsvBtn">⬆ Import</button>
-          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none" />
-          <button type="button" class="btn dark" id="exportBtn">⬇ Export</button>
-          <button type="button" class="btn soft" id="changePwBtn" title="Change Passcode">🔑</button>
-        </div>
-      </div>
-
-      <!-- PASSCODE DRAWER -->
-      <div class="cf-box" id="pwDrawer" style="display:none">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
-          <h4 style="margin:0;color:var(--navy)">🔑 Change Admin Passcode</h4>
-          <button type="button" id="closePwDrawerBtn" style="background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--dim)">&times;</button>
-        </div>
-        <form id="changePwForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;align-items:end">
-          <div class="field"><label>Current Passcode</label><input type="password" id="currentPwInp" required></div>
-          <div class="field"><label>New Passcode</label><input type="password" id="newPwInp" required minlength="4"></div>
-          <div class="field"><label>Confirm New</label><input type="password" id="confirmPwInp" required minlength="4"></div>
-          <div style="display:flex;gap:.45rem">
-            <button type="submit" class="btn-gold" style="flex:1">Save</button>
-            <button type="button" class="btn soft" id="cancelPwBtn">Cancel</button>
+        <button type="button" class="btn" id="toggleFiltersBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span class="hide-sm">Filters</span>
+        </button>
+        <div class="menu-wrap">
+          <button type="button" class="btn icon-only" id="moreMenuBtn" aria-label="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          </button>
+          <div class="menu-pop" id="moreMenuPop">
+            <button type="button" class="menu-item" id="refreshBtn">↻ Sync with Cloud</button>
+            <button type="button" class="menu-item" id="importCsvBtn">⬆ Import CSV</button>
+            <button type="button" class="menu-item" id="exportBtn">⬇ Export CSV</button>
+            <button type="button" class="menu-item" id="changePwBtn">🔑 Change Passcode</button>
+            <button type="button" class="menu-item danger" id="resetBtn">🗑 Clear Local Cache</button>
           </div>
-        </form>
-        <p id="pwMsg" style="margin:.65rem 0 0;font-size:13px;font-weight:600;display:none"></p>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none" />
+        </div>
       </div>
 
-      <!-- BULK BAR -->
+      <!-- EXPANDABLE FILTER BAR -->
+      <div class="filters-drawer" id="filtersDrawer">
+        <select class="sel" id="catFilter">
+          <option value="">All Categories</option>
+          <option value="Wedding Photographer">Wedding Photographer</option>
+          <option value="Event Photographer">Event Photographer</option>
+          <option value="Portrait Photographer">Portrait Photographer</option>
+          <option value="Commercial Photographer">Commercial Photographer</option>
+          <option value="Photography Studio">Photography Studio</option>
+          <option value="Freelance Creator">Freelance Creator</option>
+        </select>
+        <select class="sel" id="prioFilter">
+          <option value="">All Priorities</option>
+          <option value="VIP">VIP Only</option>
+          <option value="High">High Priority</option>
+          <option value="Normal">Normal</option>
+        </select>
+        <select class="sel" id="sortSelect">
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="followup">Sort: Follow-up Due</option>
+          <option value="value">Sort: Highest Value</option>
+          <option value="name">Sort: Name (A–Z)</option>
+        </select>
+        <button type="button" class="btn" id="clearFiltersBtn" style="height:2.3rem">Reset</button>
+      </div>
+
+      <!-- BULK ACTION BAR -->
       <div class="bulk-bar" id="bulkBar">
         <span><strong id="bulkCount">0</strong> selected</span>
-        <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
-          <select class="select" id="bulkStageSelect" style="height:2.15rem">
+        <div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">
+          <select class="sel" id="bulkStageSelect" style="height:2.1rem">
             <option value="">Move to stage...</option>
             <option value="New">New</option>
             <option value="Contacted">Contacted</option>
@@ -362,200 +394,196 @@ tr:hover td{background:#faf8f2}
             <option value="Onboarded">Onboarded</option>
             <option value="Not Interested">Not Interested</option>
           </select>
-          <button type="button" class="btn dark" id="bulkApplyBtn" style="min-height:2.15rem">Apply</button>
-          <button type="button" class="btn danger" id="bulkDeleteBtn" style="min-height:2.15rem">Delete</button>
-          <button type="button" class="btn soft" id="bulkClearBtn" style="min-height:2.15rem">Clear</button>
+          <button type="button" class="btn primary" id="bulkApplyBtn" style="height:2.1rem">Apply</button>
+          <button type="button" class="btn danger" id="bulkDeleteBtn" style="height:2.1rem">Delete</button>
+          <button type="button" class="btn" id="bulkClearBtn" style="height:2.1rem">Cancel</button>
         </div>
       </div>
 
-      <!-- DESKTOP TABLE VIEW -->
-      <div class="table-wrap" id="tableWrap">
+      <!-- DESKTOP TABLE -->
+      <div class="table-box" id="tableWrap">
         <table>
           <thead>
             <tr>
-              <th style="width:2.2rem"><input type="checkbox" id="selectAllChk" aria-label="Select all" /></th>
+              <th style="width:2.2rem" onclick="event.stopPropagation()"><input type="checkbox" id="selectAllChk" aria-label="Select all" /></th>
               <th>Lead</th>
-              <th>Contact</th>
+              <th>Quick Contact</th>
               <th>Stage</th>
               <th>Value</th>
               <th>Follow-up &amp; Notes</th>
               <th>Added</th>
-              <th style="text-align:right">Actions</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
         </table>
       </div>
 
-      <!-- MOBILE CARD LIST VIEW -->
-      <div class="mobile-cards active-view" id="mobileCards"></div>
+      <!-- MOBILE CARDS -->
+      <div class="cards-box active-view" id="mobileCards"></div>
 
-      <div class="empty-view" id="emptyView" style="display:none">
-        <p style="font-size:2.25rem;margin:0 0 .4rem">📭</p>
-        <h3>No leads found</h3>
-        <p>Try clearing your filters or add a new lead.</p>
+      <div class="empty-box" id="emptyView" style="display:none">
+        <h3>No leads match your view</h3>
+        <p style="margin:0;font-size:13px">Try clearing filters or tap <strong>+ Add Lead</strong>.</p>
       </div>
 
-      <!-- KANBAN BOARD VIEW -->
+      <!-- KANBAN BOARD -->
       <div class="kanban-wrap" id="kanbanWrap">
         <div class="kanban-grid" id="kanbanGrid"></div>
       </div>
 
       <!-- FOOTER & PAGINATION -->
-      <div class="foot-bar">
-        <span id="summaryText">Showing 0 of 0 leads</span>
+      <div class="panel-foot">
+        <span id="summaryText">0 leads</span>
         <div class="pager" id="pagerBar">
-          <select class="select" id="pageSizeSelect" style="height:2rem;font-size:12px">
+          <select class="sel" id="pageSizeSelect" style="height:2rem">
             <option value="25">25 / page</option>
             <option value="50">50 / page</option>
             <option value="100">100 / page</option>
             <option value="9999">All</option>
           </select>
-          <button type="button" class="btn soft" id="prevPageBtn" style="min-height:2rem;padding:0 .7rem">‹ Prev</button>
-          <span id="pageInfo" style="font-weight:600">1 / 1</span>
-          <button type="button" class="btn soft" id="nextPageBtn" style="min-height:2rem;padding:0 .7rem">Next ›</button>
-        </div>
-        <div style="display:flex;gap:.85rem">
-          <button type="button" class="btn-link" id="refreshBtn">↻ Sync Cloud</button>
-          <button type="button" class="btn-link" id="resetBtn" style="color:#dc2626">Clear Cache</button>
+          <button type="button" class="btn" id="prevPageBtn" style="height:2rem;padding:0 .65rem">Prev</button>
+          <span id="pageInfo" style="font-weight:700;padding:0 .25rem">1 / 1</span>
+          <button type="button" class="btn" id="nextPageBtn" style="height:2rem;padding:0 .65rem">Next</button>
         </div>
       </div>
     </div>
   </div>
 </main>
 
-<!-- LEAD DETAIL & CRM ACTIVITY DRAWER -->
-<div class="drawer-backdrop" id="leadDrawerBackdrop">
-  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <div class="drawer-head">
-      <div style="min-width:0">
-        <h3 id="drawerTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Lead Details</h3>
-        <span id="drawerSub" style="font-size:11.5px;color:var(--dim)"></span>
+<!-- FRIENDLY LEAD DETAIL DRAWER -->
+<div class="backdrop" id="leadDrawerBackdrop">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-top">
+      <div style="display:flex;align-items:center;gap:.75rem;min-width:0">
+        <div class="avatar" id="drawerAvatar">WL</div>
+        <div style="min-width:0">
+          <h3 id="drawerTitle" style="margin:0;font-size:1.05rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Lead</h3>
+          <span id="drawerSub" style="font-size:12px;color:var(--muted)"></span>
+        </div>
       </div>
-      <button type="button" id="closeDrawerBtn" style="background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--dim);line-height:1;padding:.2rem">&times;</button>
+      <button type="button" id="closeDrawerBtn" class="btn icon-only" aria-label="Close">✕</button>
     </div>
-    <form id="leadEditForm" class="drawer-body">
+
+    <form id="leadEditForm" class="drawer-scroll">
       <input type="hidden" id="editLeadId" />
-      <div class="form-grid">
-        <div class="field">
-          <label>Pipeline Stage</label>
-          <select id="editStatus">
-            <option value="New">New</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Demo">Demo</option>
-            <option value="Onboarded">Onboarded</option>
-            <option value="Not Interested">Not Interested</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Priority</label>
-          <select id="editPriority">
-            <option value="Normal">Normal</option>
-            <option value="High">High</option>
-            <option value="VIP">VIP</option>
-          </select>
-        </div>
+      <input type="hidden" id="editStatus" />
+
+      <!-- 1. PRIMARY CONTACT ACTIONS -->
+      <div>
+        <span class="section-lbl">Quick Connect</span>
+        <div class="quick-row" id="quickConnectRow"></div>
       </div>
 
-      <div class="form-grid">
-        <div class="field">
-          <label>Deal Value (₹)</label>
-          <input type="number" id="editDealValue" min="0" step="100" placeholder="e.g. 4999" />
-        </div>
-        <div class="field">
+      <!-- 2. VISUAL STAGE STEPPER -->
+      <div>
+        <span class="section-lbl">Pipeline Stage</span>
+        <div class="stepper" id="stageStepper"></div>
+      </div>
+
+      <!-- 3. FOLLOW-UP + PRIORITY + VALUE -->
+      <div class="f-grid">
+        <div class="fld">
           <label>Follow-up Date</label>
           <input type="date" id="editFollowUp" />
-          <div class="quick-chips">
-            <button type="button" class="chip-btn" data-add-days="1">+1d</button>
-            <button type="button" class="chip-btn" data-add-days="3">+3d</button>
-            <button type="button" class="chip-btn" data-add-days="7">+7d</button>
-            <button type="button" class="chip-btn" data-add-days="0">Clear</button>
+          <div class="quick-row" style="margin-top:.35rem">
+            <button type="button" class="chip" data-add-days="1">Tomorrow</button>
+            <button type="button" class="chip" data-add-days="3">+3 days</button>
+            <button type="button" class="chip" data-add-days="7">Next week</button>
+            <button type="button" class="chip" data-add-days="0">Clear</button>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Priority &amp; Deal Value (₹)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem">
+            <select id="editPriority" class="sel" style="height:2.4rem">
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="VIP">VIP</option>
+            </select>
+            <input type="number" id="editDealValue" min="0" step="100" placeholder="₹ 0" />
           </div>
         </div>
       </div>
 
-      <div class="field">
-        <label>Quick Contact &amp; WhatsApp Templates</label>
-        <div class="quick-chips" id="waTemplateChips"></div>
+      <!-- 4. NOTES & QUICK ACTIVITY -->
+      <div class="fld">
+        <label>Notes</label>
+        <textarea id="editNotes" placeholder="Jot down what they said, pricing discussed, or next steps..."></textarea>
       </div>
 
-      <div class="form-grid">
-        <div class="field"><label>Full Name *</label><input type="text" id="editName" required /></div>
-        <div class="field"><label>Studio / Brand</label><input type="text" id="editStudio" placeholder="Studio name" /></div>
-        <div class="field"><label>WhatsApp *</label><input type="text" id="editWhatsapp" required /></div>
-        <div class="field"><label>Instagram</label><input type="text" id="editInstagram" placeholder="@handle" /></div>
-        <div class="field"><label>Email</label><input type="email" id="editEmail" placeholder="name@studio.com" /></div>
-        <div class="field">
-          <label>Category</label>
-          <select id="editCategory">
-            <option value="Wedding Photographer">Wedding Photographer</option>
-            <option value="Event Photographer">Event Photographer</option>
-            <option value="Portrait Photographer">Portrait Photographer</option>
-            <option value="Commercial Photographer">Commercial Photographer</option>
-            <option value="Photography Studio">Photography Studio</option>
-            <option value="Freelance Creator">Freelance Creator</option>
-          </select>
+      <div class="fld">
+        <label>Add Activity Log (optional)</label>
+        <input type="text" id="editActivityNote" placeholder="e.g. Sent demo video, asked to call Friday" />
+      </div>
+
+      <!-- 5. COLLAPSIBLE PROFILE FIELDS -->
+      <details class="more-details">
+        <summary>
+          <span>Contact &amp; Studio Details</span>
+          <span style="font-size:11.5px;color:var(--muted);font-weight:500">Tap to edit ▾</span>
+        </summary>
+        <div class="f-grid">
+          <div class="fld"><label>Full Name *</label><input type="text" id="editName" required /></div>
+          <div class="fld"><label>Studio / Brand</label><input type="text" id="editStudio" /></div>
+          <div class="fld"><label>WhatsApp *</label><input type="text" id="editWhatsapp" required /></div>
+          <div class="fld"><label>Instagram</label><input type="text" id="editInstagram" /></div>
+          <div class="fld"><label>Email</label><input type="email" id="editEmail" /></div>
+          <div class="fld">
+            <label>Category</label>
+            <select id="editCategory">
+              <option value="Wedding Photographer">Wedding Photographer</option>
+              <option value="Event Photographer">Event Photographer</option>
+              <option value="Portrait Photographer">Portrait Photographer</option>
+              <option value="Commercial Photographer">Commercial Photographer</option>
+              <option value="Photography Studio">Photography Studio</option>
+              <option value="Freelance Creator">Freelance Creator</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>Source</label>
+            <select id="editSource">
+              <option value="Waitlist">Waitlist</option>
+              <option value="Manual">Manual</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Referral">Referral</option>
+              <option value="Import">Import</option>
+            </select>
+          </div>
+          <div class="fld"><label>Tags (comma separated)</label><input type="text" id="editTags" placeholder="Hot Lead, Kerala" /></div>
         </div>
-      </div>
+      </details>
 
-      <div class="form-grid">
-        <div class="field">
-          <label>Source</label>
-          <select id="editSource">
-            <option value="Waitlist">Waitlist</option>
-            <option value="Manual">Manual</option>
-            <option value="Instagram">Instagram</option>
-            <option value="Referral">Referral</option>
-            <option value="Import">Import</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Tags (comma separated)</label>
-          <input type="text" id="editTags" placeholder="Hot Lead, Kerala, High Volume" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label>CRM Notes</label>
-        <textarea id="editNotes" placeholder="Call summary, pricing discussed, album volume, next steps..."></textarea>
-      </div>
-
-      <div class="field">
-        <label>Log New Activity (optional)</label>
-        <input type="text" id="editActivityNote" placeholder="e.g. Called, interested in annual plan" />
-      </div>
-
-      <div class="field">
-        <label>Activity Timeline</label>
-        <div class="activity-list" id="activityList"></div>
+      <!-- 6. ACTIVITY TIMELINE -->
+      <div>
+        <span class="section-lbl">Activity History</span>
+        <div class="timeline" id="activityList"></div>
       </div>
     </form>
-    <div class="drawer-foot">
+
+    <div class="drawer-bottom">
       <button type="button" class="btn danger" id="drawerDeleteBtn">Delete</button>
       <div style="display:flex;gap:.5rem">
-        <button type="button" class="btn soft" id="drawerCancelBtn">Close</button>
-        <button type="submit" form="leadEditForm" class="btn-gold">Save Changes</button>
+        <button type="button" class="btn" id="drawerCancelBtn">Close</button>
+        <button type="submit" form="leadEditForm" class="btn gold">Save Changes</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- ADD LEAD MODAL -->
-<div class="modal-backdrop" id="addLeadModal">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addLeadTitle">
-    <div class="drawer-head">
-      <h3 id="addLeadTitle">Add New CRM Lead</h3>
-      <button type="button" id="closeAddModalBtn" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dim)">&times;</button>
+<div class="modal-bg" id="addLeadModal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="addLeadTitle">
+    <div class="drawer-top">
+      <h3 id="addLeadTitle" style="margin:0;font-size:1.05rem;font-weight:800">Add New Lead</h3>
+      <button type="button" id="closeAddModalBtn" class="btn icon-only">✕</button>
     </div>
-    <form id="addLeadForm" class="drawer-body">
-      <div class="form-grid">
-        <div class="field"><label>Full Name *</label><input type="text" id="newName" required placeholder="e.g. Arjun Varma" /></div>
-        <div class="field"><label>WhatsApp *</label><input type="text" id="newWhatsapp" required placeholder="+91 98765 43210" /></div>
-        <div class="field"><label>Studio / Brand</label><input type="text" id="newStudio" placeholder="Studio name" /></div>
-        <div class="field"><label>Instagram</label><input type="text" id="newInstagram" placeholder="@handle" /></div>
-        <div class="field"><label>Email</label><input type="email" id="newEmail" placeholder="Optional email" /></div>
-        <div class="field">
-          <label>Category</label>
+    <form id="addLeadForm" class="drawer-scroll">
+      <div class="f-grid">
+        <div class="fld"><label>Full Name *</label><input type="text" id="newName" required placeholder="e.g. Arjun Varma" /></div>
+        <div class="fld"><label>WhatsApp *</label><input type="text" id="newWhatsapp" required placeholder="+91 98765 43210" /></div>
+        <div class="fld"><label>Studio / Brand</label><input type="text" id="newStudio" placeholder="Optional" /></div>
+        <div class="fld"><label>Instagram</label><input type="text" id="newInstagram" placeholder="@handle" /></div>
+        <div class="fld"><label>Category</label>
           <select id="newCategory">
             <option value="Wedding Photographer">Wedding Photographer</option>
             <option value="Event Photographer">Event Photographer</option>
@@ -565,8 +593,7 @@ tr:hover td{background:#faf8f2}
             <option value="Freelance Creator">Freelance Creator</option>
           </select>
         </div>
-        <div class="field">
-          <label>Stage</label>
+        <div class="fld"><label>Stage</label>
           <select id="newStatus">
             <option value="New">New</option>
             <option value="Contacted">Contacted</option>
@@ -574,37 +601,49 @@ tr:hover td{background:#faf8f2}
             <option value="Onboarded">Onboarded</option>
           </select>
         </div>
-        <div class="field">
-          <label>Priority</label>
-          <select id="newPriority">
-            <option value="Normal">Normal</option>
-            <option value="High">High</option>
-            <option value="VIP">VIP</option>
-          </select>
+        <div class="fld"><label>Priority</label>
+          <select id="newPriority"><option value="Normal">Normal</option><option value="High">High</option><option value="VIP">VIP</option></select>
         </div>
-        <div class="field"><label>Deal Value (₹)</label><input type="number" id="newDealValue" min="0" step="100" placeholder="0" /></div>
-        <div class="field"><label>Follow-up Date</label><input type="date" id="newFollowUp" /></div>
+        <div class="fld"><label>Deal Value (₹)</label><input type="number" id="newDealValue" min="0" step="100" placeholder="0" /></div>
       </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>Source</label>
-          <select id="newSource">
-            <option value="Manual">Manual</option>
-            <option value="Instagram">Instagram</option>
-            <option value="Referral">Referral</option>
-            <option value="Waitlist">Waitlist</option>
-          </select>
+      <div class="f-grid">
+        <div class="fld"><label>Source</label>
+          <select id="newSource"><option value="Manual">Manual</option><option value="Instagram">Instagram</option><option value="Referral">Referral</option><option value="Waitlist">Waitlist</option></select>
         </div>
-        <div class="field"><label>Tags (comma separated)</label><input type="text" id="newTags" placeholder="Hot Lead, Kerala" /></div>
+        <div class="fld"><label>Follow-up Date</label><input type="date" id="newFollowUp" /></div>
       </div>
-      <div class="field"><label>Notes</label><textarea id="newNotes" placeholder="Initial notes..."></textarea></div>
-      <p id="dupWarn" style="display:none;margin:0;font-size:12px;color:#b45309;font-weight:600"></p>
+      <div class="fld"><label>Tags</label><input type="text" id="newTags" placeholder="Hot Lead, Kerala" /></div>
+      <div class="fld"><label>Notes</label><textarea id="newNotes" placeholder="Initial notes..."></textarea></div>
+      <p id="dupWarn" style="display:none;margin:0;font-size:12px;color:var(--amber);font-weight:600"></p>
     </form>
-    <div class="drawer-foot">
+    <div class="drawer-bottom">
       <span></span>
       <div style="display:flex;gap:.5rem">
-        <button type="button" class="btn soft" id="cancelAddModalBtn">Cancel</button>
-        <button type="submit" form="addLeadForm" class="btn-gold">Create Lead</button>
+        <button type="button" class="btn" id="cancelAddModalBtn">Cancel</button>
+        <button type="submit" form="addLeadForm" class="btn gold">Create Lead</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE PASSCODE MODAL -->
+<div class="modal-bg" id="pwModal">
+  <div class="modal-box" role="dialog" aria-modal="true" style="max-width:24rem">
+    <div class="drawer-top">
+      <h3 style="margin:0;font-size:1rem;font-weight:800">Change Passcode</h3>
+      <button type="button" id="closePwModalBtn" class="btn icon-only">✕</button>
+    </div>
+    <form id="changePwForm" class="drawer-scroll">
+      <div class="fld"><label>Current Passcode</label><input type="password" id="currentPwInp" required /></div>
+      <div class="fld"><label>New Passcode (4+ chars)</label><input type="password" id="newPwInp" required minlength="4" /></div>
+      <div class="fld"><label>Confirm New</label><input type="password" id="confirmPwInp" required minlength="4" /></div>
+      <p id="pwMsg" style="margin:0;font-size:13px;font-weight:600;display:none"></p>
+    </form>
+    <div class="drawer-bottom">
+      <span></span>
+      <div style="display:flex;gap:.5rem">
+        <button type="button" class="btn" id="cancelPwModalBtn">Cancel</button>
+        <button type="submit" form="changePwForm" class="btn gold">Save Passcode</button>
       </div>
     </div>
   </div>
@@ -623,48 +662,18 @@ tr:hover td{background:#faf8f2}
   var selectedIds = {};
   var currentPage = 1;
 
-  function esc(s){
-    return String(s || "").replace(/[&<>"']/g, function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
-
-  function showToast(msg){
-    var t = document.getElementById("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function(){ t.classList.remove("show"); }, 2500);
-  }
-
-  function getActiveKey(){
-    try {
-      return (sessionStorage.getItem("dreamshooter_admin_key") || localStorage.getItem("dreamshooter_admin_pw") || localStorage.getItem("dreamshooter_admin_key") || "admin").trim();
-    } catch(e){ return "admin"; }
-  }
-
-  function todayIso(){
-    var d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-
-  function fmtMoney(n){
-    var v = Number(n) || 0;
-    return "₹" + v.toLocaleString("en-IN");
-  }
-
-  function normalizePhoneDigits(p){
-    return String(p || "").replace(/\D/g, "").slice(-10);
-  }
+  function esc(s){ return String(s || "").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function showToast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("show"); }, 2500); }
+  function getActiveKey(){ try { return (sessionStorage.getItem("dreamshooter_admin_key") || localStorage.getItem("dreamshooter_admin_pw") || localStorage.getItem("dreamshooter_admin_key") || "admin").trim(); } catch(e){ return "admin"; } }
+  function todayIso(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fmtMoney(n){ return "₹" + (Number(n) || 0).toLocaleString("en-IN"); }
+  function normalizePhoneDigits(p){ return String(p || "").replace(/\D/g, "").slice(-10); }
+  function stageClass(st){ return "st-" + (st || "New").replace(/\s+/g, "-"); }
 
   function normalizeLead(l){
     if (!l || !l.name) return null;
     var n = l.name.toLowerCase().trim();
-    var isFake = n === "aisha rahman" || n === "vikram sen" || n === "priya nair" ||
-                 n === "arjun varma" || n === "kabir bedi" || n === "sneha kapoor" ||
-                 n === "rohan mehta" || n === "meera iyer" || (l.id && l.id.toString().indexOf("seed") !== -1);
-    if (isFake) return null;
+    if (n === "aisha rahman" || n === "vikram sen" || n === "priya nair" || n === "arjun varma" || n === "kabir bedi" || n === "sneha kapoor" || n === "rohan mehta" || n === "meera iyer" || (l.id && l.id.toString().indexOf("seed") !== -1)) return null;
     if (!l.status || STAGES.indexOf(l.status) === -1) l.status = "New";
     if (!l.priority) l.priority = "Normal";
     if (!l.source) l.source = "Waitlist";
@@ -678,148 +687,108 @@ tr:hover td{background:#faf8f2}
 
   function getLeads(){
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      var p = JSON.parse(raw);
+      var p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (!Array.isArray(p)) return [];
       var out = [];
-      p.forEach(function(item){
-        var norm = normalizeLead(item);
-        if (norm) out.push(norm);
-      });
+      p.forEach(function(item){ var norm = normalizeLead(item); if (norm) out.push(norm); });
       return out;
     } catch(e){ return []; }
   }
+  function saveLeads(leads){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); } catch(e){} }
 
-  function saveLeads(leads){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); } catch(e){}
-  }
-
-  function isDueTodayOrOverdue(l){
-    if (!l.followUpAt) return false;
-    if (l.status === "Onboarded" || l.status === "Not Interested") return false;
+  function isDue(l){
+    if (!l.followUpAt || l.status === "Onboarded" || l.status === "Not Interested") return false;
     return l.followUpAt <= todayIso();
   }
 
-  function timeAgo(dateString){
-    if (!dateString) return "Recently";
-    var diffMs = Date.now() - new Date(dateString).getTime();
-    var mins = Math.floor(diffMs / 60000);
+  function timeAgo(ds){
+    if (!ds) return "Recently";
+    var mins = Math.floor((Date.now() - new Date(ds).getTime()) / 60000);
     if (mins < 1) return "Just now";
     if (mins < 60) return mins + "m ago";
-    var hours = Math.floor(mins / 60);
-    if (hours < 24) return hours + "h ago";
-    var days = Math.floor(hours / 24);
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + "h ago";
+    var days = Math.floor(hrs / 24);
     if (days < 30) return days + "d ago";
-    return new Date(dateString).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    return new Date(ds).toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 
   function getFilteredAndSortedLeads(leads){
-    var query = document.getElementById("searchInput").value.trim().toLowerCase();
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
     var cat = document.getElementById("catFilter").value;
     var prio = document.getElementById("prioFilter").value;
     var sortBy = document.getElementById("sortSelect").value;
 
-    var filtered = leads.filter(function(l){
-      var matchStage = true;
-      if (activeStageFilter === "__DUE__") matchStage = isDueTodayOrOverdue(l);
-      else if (activeStageFilter) matchStage = l.status === activeStageFilter;
-
-      var matchCat = !cat || l.category === cat;
-      var matchPrio = !prio || l.priority === prio;
+    var res = leads.filter(function(l){
+      var mSt = activeStageFilter === "__DUE__" ? isDue(l) : (!activeStageFilter || l.status === activeStageFilter);
+      var mCat = !cat || l.category === cat;
+      var mPrio = !prio || l.priority === prio;
       var tagStr = (l.tags || []).join(" ").toLowerCase();
-      var matchQuery = !query ||
-        (l.name && l.name.toLowerCase().indexOf(query) !== -1) ||
-        (l.email && l.email.toLowerCase().indexOf(query) !== -1) ||
-        (l.whatsapp && l.whatsapp.toLowerCase().indexOf(query) !== -1) ||
-        (l.instagram && l.instagram.toLowerCase().indexOf(query) !== -1) ||
-        (l.studio && l.studio.toLowerCase().indexOf(query) !== -1) ||
-        (l.notes && l.notes.toLowerCase().indexOf(query) !== -1) ||
-        (tagStr.indexOf(query) !== -1);
-      return matchStage && matchCat && matchPrio && matchQuery;
+      var mQ = !q || (l.name && l.name.toLowerCase().indexOf(q) !== -1) || (l.email && l.email.toLowerCase().indexOf(q) !== -1) || (l.whatsapp && l.whatsapp.toLowerCase().indexOf(q) !== -1) || (l.instagram && l.instagram.toLowerCase().indexOf(q) !== -1) || (l.studio && l.studio.toLowerCase().indexOf(q) !== -1) || (l.notes && l.notes.toLowerCase().indexOf(q) !== -1) || (tagStr.indexOf(q) !== -1);
+      return mSt && mCat && mPrio && mQ;
     });
 
-    filtered.sort(function(a, b){
+    res.sort(function(a, b){
       if (sortBy === "oldest") return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
       if (sortBy === "value") return (b.dealValue || 0) - (a.dealValue || 0);
       if (sortBy === "name") return (a.name || "").localeCompare(b.name || "");
-      if (sortBy === "followup") {
-        var fa = a.followUpAt || "9999-12-31";
-        var fb = b.followUpAt || "9999-12-31";
-        return fa.localeCompare(fb);
-      }
+      if (sortBy === "followup") return (a.followUpAt || "9999-12-31").localeCompare(b.followUpAt || "9999-12-31");
       return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
     });
-
-    return filtered;
+    return res;
   }
 
   function updateKpis(){
-    var leads = getLeads();
-    var total = leads.length;
-    var counts = { New: 0, Contacted: 0, Demo: 0, Onboarded: 0, "Not Interested": 0 };
+    var leads = getLeads(), total = leads.length;
+    var c = { New: 0, Contacted: 0, Demo: 0, Onboarded: 0, "Not Interested": 0 };
     var due = 0, pipeVal = 0, wonVal = 0;
-
     leads.forEach(function(l){
-      var st = l.status || "New";
-      if (counts[st] !== undefined) counts[st]++;
-      if (isDueTodayOrOverdue(l)) due++;
-      if (st === "Onboarded") wonVal += (l.dealValue || 0);
-      else if (st !== "Not Interested") pipeVal += (l.dealValue || 0);
+      c[l.status] = (c[l.status] || 0) + 1;
+      if (isDue(l)) due++;
+      if (l.status === "Onboarded") wonVal += (l.dealValue || 0);
+      else if (l.status !== "Not Interested") pipeVal += (l.dealValue || 0);
     });
-
-    var active = counts.Contacted + counts.Demo;
-    var conv = total > 0 ? Math.round((counts.Onboarded / total) * 100) : 0;
-
     document.getElementById("kpiTotal").textContent = total;
-    document.getElementById("kpiNewSub").textContent = counts.New + " new to contact";
-    document.getElementById("kpiActive").textContent = active;
-    document.getElementById("kpiActiveSub").textContent = counts.Contacted + " contacted · " + counts.Demo + " demo";
+    document.getElementById("kpiNewSub").textContent = c.New + " new to contact";
+    document.getElementById("kpiActive").textContent = c.Contacted + c.Demo;
+    document.getElementById("kpiActiveSub").textContent = c.Contacted + " contacted · " + c.Demo + " demo";
     document.getElementById("kpiPipeVal").textContent = fmtMoney(pipeVal);
-    document.getElementById("kpiWonVal").textContent = fmtMoney(wonVal) + " onboarded";
-    document.getElementById("kpiOnboarded").textContent = counts.Onboarded;
-    document.getElementById("kpiConvSub").textContent = conv + "% conversion";
-    document.getElementById("kpiDue").textContent = due;
-    document.getElementById("kpiDueSub").textContent = due > 0 ? "Action needed today" : "All caught up";
+    document.getElementById("kpiWonVal").textContent = fmtMoney(wonVal) + " won";
+    document.getElementById("kpiDue").innerHTML = due + ' <span style="font-size:.82rem;font-weight:700;color:var(--green)">/ ' + c.Onboarded + ' won</span>';
+    document.getElementById("kpiDueSub").textContent = due > 0 ? "Follow-ups due" : "All caught up";
 
     document.getElementById("cntAll").textContent = total;
-    document.getElementById("cntNew").textContent = counts.New;
-    document.getElementById("cntContacted").textContent = counts.Contacted;
-    document.getElementById("cntDemo").textContent = counts.Demo;
-    document.getElementById("cntOnboarded").textContent = counts.Onboarded;
-    document.getElementById("cntNotInt").textContent = counts["Not Interested"];
+    document.getElementById("cntNew").textContent = c.New;
+    document.getElementById("cntContacted").textContent = c.Contacted;
+    document.getElementById("cntDemo").textContent = c.Demo;
+    document.getElementById("cntOnboarded").textContent = c.Onboarded;
+    document.getElementById("cntNotInt").textContent = c["Not Interested"];
     document.getElementById("cntDue").textContent = due;
   }
 
-  function stageClass(st){ return "st-" + (st || "New").replace(/\s+/g, "-"); }
+  function buildWaUrl(l){
+    var phone = (l.whatsapp || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+    var fn = l.name ? l.name.split(" ")[0] : "";
+    var msg = l.status === "Demo"
+      ? "Hi " + fn + "! Ready to set up your Dreamshooter studio gallery on https://dreamshooter.grooci.com/ ?"
+      : "Hi " + fn + "! Following up from Dreamshooter about your digital wedding albums.";
+    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+  }
+
+  function renderDueBadge(l){
+    if (!l.followUpAt) return "";
+    var t = todayIso(), cls = "due-badge", lbl = l.followUpAt;
+    if (l.status !== "Onboarded" && l.status !== "Not Interested") {
+      if (l.followUpAt < t) { cls += " overdue"; lbl = "Overdue · " + l.followUpAt; }
+      else if (l.followUpAt === t) { cls += " today"; lbl = "Today"; }
+    }
+    return '<span class="' + cls + '">' + esc(lbl) + '</span>';
+  }
 
   function updateBulkBar(){
-    var keys = Object.keys(selectedIds).filter(function(k){ return selectedIds[k]; });
-    var bar = document.getElementById("bulkBar");
-    document.getElementById("bulkCount").textContent = keys.length;
-    if (keys.length > 0 && currentView === "table") bar.classList.add("show");
-    else bar.classList.remove("show");
-  }
-
-  function renderFollowUpBadge(l){
-    if (!l.followUpAt) return '<span style="color:var(--dim);font-size:11.5px">No follow-up</span>';
-    var today = todayIso();
-    var cls = "followup-pill";
-    var prefix = "📅 ";
-    if (l.status !== "Onboarded" && l.status !== "Not Interested") {
-      if (l.followUpAt < today) { cls += " overdue"; prefix = "⚠️ "; }
-      else if (l.followUpAt === today) { cls += " today"; prefix = "⏰ "; }
-    }
-    return '<span class="' + cls + '">' + prefix + esc(l.followUpAt) + '</span>';
-  }
-
-  function buildWaUrl(l){
-    var cleanPhone = (l.whatsapp || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
-    var firstName = l.name ? l.name.split(" ")[0] : "";
-    var waMsg = l.status === "Demo"
-      ? "Hi " + firstName + "! Ready to set up your Dreamshooter studio gallery on https://dreamshooter.grooci.com/ ?"
-      : "Hi " + firstName + "! Following up from Dreamshooter about your digital wedding albums.";
-    return "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(waMsg);
+    var n = Object.keys(selectedIds).filter(function(k){ return selectedIds[k]; }).length;
+    document.getElementById("bulkCount").textContent = n;
+    document.getElementById("bulkBar").classList.toggle("show", n > 0 && currentView === "table");
   }
 
   function renderTable(){
@@ -831,7 +800,7 @@ tr:hover td{background:#faf8f2}
 
     if (currentView === "kanban") {
       document.getElementById("pagerBar").style.display = "none";
-      document.getElementById("summaryText").textContent = "Showing " + filtered.length + " of " + leads.length + " leads";
+      document.getElementById("summaryText").textContent = filtered.length + " leads";
       empty.style.display = "none";
       renderKanban(filtered);
       updateBulkBar();
@@ -844,71 +813,53 @@ tr:hover td{background:#faf8f2}
     if (currentPage > totalPages) currentPage = totalPages;
     if (currentPage < 1) currentPage = 1;
     var start = (currentPage - 1) * pageSize;
-    var pageItems = filtered.slice(start, start + pageSize);
+    var items = filtered.slice(start, start + pageSize);
 
     document.getElementById("pageInfo").textContent = currentPage + " / " + totalPages;
     document.getElementById("prevPageBtn").disabled = currentPage <= 1;
     document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
     document.getElementById("summaryText").textContent = filtered.length
-      ? "Showing " + (start + 1) + "–" + (start + pageItems.length) + " of " + filtered.length + " leads"
-      : "Showing 0 of " + leads.length + " leads";
+      ? (start + 1) + "–" + (start + items.length) + " of " + filtered.length + " leads"
+      : "0 leads";
 
-    if (!pageItems.length) {
-      tbody.innerHTML = "";
-      mCards.innerHTML = "";
-      empty.style.display = "";
-      updateBulkBar();
-      return;
+    if (!items.length) {
+      tbody.innerHTML = ""; mCards.innerHTML = ""; empty.style.display = "";
+      updateBulkBar(); return;
     }
     empty.style.display = "none";
 
-    var trs = "";
-    var cards = "";
-    pageItems.forEach(function(l){
+    var trs = "", cards = "";
+    items.forEach(function(l){
       var inits = (l.name || "WL").split(/\s+/).map(function(w){ return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
       var waUrl = buildWaUrl(l);
       var telUrl = "tel:" + (l.whatsapp || "").replace(/[^\d+]/g, "");
-      var dt = l.createdAt ? new Date(l.createdAt) : new Date();
-      var dStr = dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
       var ago = timeAgo(l.createdAt);
-      var prioHtml = l.priority && l.priority !== "Normal" ? '<span class="prio-badge prio-' + esc(l.priority) + '">' + esc(l.priority) + '</span>' : "";
-      var tagsHtml = (l.tags || []).slice(0, 3).map(function(t){ return '<span class="tag-chip">' + esc(t) + '</span>'; }).join("");
-      var stageOpts = STAGES.map(function(st){ return '<option value="' + esc(st) + '"' + (l.status === st ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join("");
+      var prio = l.priority && l.priority !== "Normal" ? '<span class="prio-dot prio-' + esc(l.priority) + '">' + esc(l.priority) + '</span>' : "";
+      var tags = (l.tags || []).slice(0, 2).map(function(t){ return '<span class="tag-mini">' + esc(t) + '</span>'; }).join("");
+      var due = renderDueBadge(l);
 
-      var igHtml = "";
-      if (l.instagram && l.instagram.trim()) {
-        var cleanIg = l.instagram.trim();
-        var igLink = cleanIg.indexOf("http") === 0 ? cleanIg : "https://instagram.com/" + cleanIg.replace(/^@/, "");
-        igHtml = '<a href="' + esc(igLink) + '" target="_blank" rel="noreferrer" class="act-pill">IG</a>';
-      }
-
-      // Desktop Row
-      trs += '<tr>'
-        + '<td><input type="checkbox" class="row-chk" data-chk="' + esc(l.id) + '"' + (selectedIds[l.id] ? ' checked' : '') + ' /></td>'
-        + '<td><div class="name-box"><span class="avatar">' + esc(inits) + '</span><div><div class="name" data-open="' + esc(l.id) + '">' + esc(l.name) + prioHtml + '</div><div class="sub-txt">' + esc(l.studio || l.category || "Photographer") + '</div>' + (tagsHtml ? '<div>' + tagsHtml + '</div>' : '') + '</div></div></td>'
-        + '<td><div style="display:flex;align-items:center;gap:.35rem;flex-wrap:wrap"><a href="' + waUrl + '" target="_blank" rel="noreferrer" class="act-pill wa" data-contacted="' + esc(l.id) + '">WA</a><a href="' + telUrl + '" class="act-pill call" data-contacted="' + esc(l.id) + '">Call</a>' + igHtml + '<button type="button" class="act-pill" data-copy="' + esc(l.whatsapp) + '" title="Copy number">📋</button></div><div class="sub-txt" style="margin-top:.2rem">' + esc(l.whatsapp) + '</div></td>'
-        + '<td><select class="stage-select ' + stageClass(l.status) + '" data-stage-id="' + esc(l.id) + '">' + stageOpts + '</select></td>'
-        + '<td><strong>' + (l.dealValue ? fmtMoney(l.dealValue) : '<span style="color:var(--dim);font-weight:400">—</span>') + '</strong></td>'
-        + '<td>' + renderFollowUpBadge(l) + (l.notes ? '<div class="note-preview" title="' + esc(l.notes) + '">' + esc(l.notes) + '</div>' : '') + '</td>'
-        + '<td>' + dStr + '<span style="display:block;font-size:11px;color:var(--accent)">' + ago + '</span></td>'
-        + '<td style="text-align:right"><div style="display:inline-flex;gap:.25rem"><button type="button" class="act-pill" data-open="' + esc(l.id) + '">Manage</button><button type="button" class="del-btn" data-del="' + esc(l.id) + '" title="Delete">✕</button></div></td>'
+      trs += '<tr class="lead-row" data-open="' + esc(l.id) + '">'
+        + '<td onclick="event.stopPropagation()"><input type="checkbox" data-chk="' + esc(l.id) + '"' + (selectedIds[l.id] ? ' checked' : '') + ' /></td>'
+        + '<td><div class="lc-identity"><span class="avatar">' + esc(inits) + '</span><div><div class="lc-name">' + esc(l.name) + prio + '</div><div class="lc-sub">' + esc(l.studio || l.category || "Photographer") + '</div>' + (tags ? '<div>' + tags + '</div>' : '') + '</div></div></td>'
+        + '<td onclick="event.stopPropagation()"><div style="display:flex;gap:.35rem;align-items:center"><a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">WhatsApp</a><a href="' + telUrl + '" class="lc-btn call" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">Call</a></div><div class="lc-sub" style="margin-top:.2rem">' + esc(l.whatsapp) + '</div></td>'
+        + '<td><span class="stage-pill ' + stageClass(l.status) + '">' + esc(l.status) + '</span></td>'
+        + '<td><strong>' + (l.dealValue ? fmtMoney(l.dealValue) : '<span style="color:var(--muted);font-weight:400">—</span>') + '</strong></td>'
+        + '<td>' + (due || '') + (l.notes ? '<div class="lc-sub" style="max-width:13rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(l.notes) + '</div>' : (!due ? '<span class="lc-sub">—</span>' : '')) + '</td>'
+        + '<td><span class="lc-sub">' + ago + '</span></td>'
         + '</tr>';
 
-      // Mobile Card
-      cards += '<div class="m-card">'
-        + '<div class="m-card-top">'
-        + '<div class="name-box"><input type="checkbox" data-chk="' + esc(l.id) + '"' + (selectedIds[l.id] ? ' checked' : '') + ' style="width:1.1rem;height:1.1rem;flex:none" /><span class="avatar">' + esc(inits) + '</span><div style="min-width:0"><div class="name" data-open="' + esc(l.id) + '">' + esc(l.name) + prioHtml + '</div><div class="sub-txt">' + esc(l.studio || l.category || "Photographer") + (l.dealValue ? ' · <strong>' + fmtMoney(l.dealValue) + '</strong>' : '') + '</div></div></div>'
-        + '<select class="stage-select ' + stageClass(l.status) + '" data-stage-id="' + esc(l.id) + '">' + stageOpts + '</select>'
+      cards += '<div class="lead-card" data-open="' + esc(l.id) + '">'
+        + '<div class="lc-top">'
+        + '<div class="lc-identity"><span class="avatar">' + esc(inits) + '</span><div style="min-width:0"><div class="lc-name">' + esc(l.name) + prio + '</div><div class="lc-sub">' + esc(l.studio || l.category || "Photographer") + (l.dealValue ? ' · <strong>' + fmtMoney(l.dealValue) + '</strong>' : '') + '</div></div></div>'
+        + '<span class="stage-pill ' + stageClass(l.status) + '">' + esc(l.status) + '</span>'
         + '</div>'
-        + (tagsHtml ? '<div>' + tagsHtml + '</div>' : '')
-        + (l.notes ? '<div class="note-preview" style="max-width:100%">' + esc(l.notes) + '</div>' : '')
-        + '<div class="m-card-actions">'
-        + '<a href="' + waUrl + '" target="_blank" rel="noreferrer" class="m-act-btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
-        + '<a href="' + telUrl + '" class="m-act-btn call" data-contacted="' + esc(l.id) + '">Call</a>'
-        + '<button type="button" class="m-act-btn" data-copy="' + esc(l.whatsapp) + '">Copy</button>'
-        + '<button type="button" class="m-act-btn" data-open="' + esc(l.id) + '">Manage</button>'
+        + (l.notes ? '<div class="lc-sub" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(l.notes) + '</div>' : '')
+        + '<div class="lc-actions" onclick="event.stopPropagation()">'
+        + '<a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
+        + '<a href="' + telUrl + '" class="lc-btn call" data-contacted="' + esc(l.id) + '">Call</a>'
+        + '<button type="button" class="lc-btn" data-copy="' + esc(l.whatsapp) + '">Copy</button>'
         + '</div>'
-        + '<div class="m-card-foot">' + renderFollowUpBadge(l) + '<span style="font-size:11px;color:var(--dim)">' + esc(l.whatsapp) + ' · ' + ago + '</span></div>'
+        + '<div class="lc-meta"><span>' + esc(l.whatsapp) + ' · ' + ago + '</span>' + (due || '') + '</div>'
         + '</div>';
     });
 
@@ -919,106 +870,93 @@ tr:hover td{background:#faf8f2}
 
   function renderKanban(filtered){
     var grid = document.getElementById("kanbanGrid");
-    var colsHtml = "";
-    STAGES.forEach(function(st){
-      var colLeads = filtered.filter(function(l){ return l.status === st; });
-      var colSum = colLeads.reduce(function(acc, x){ return acc + (x.dealValue || 0); }, 0);
-      var cardsHtml = colLeads.slice(0, 60).map(function(l){
-        var prio = l.priority && l.priority !== "Normal" ? '<span class="prio-badge prio-' + esc(l.priority) + '">' + esc(l.priority) + '</span>' : "";
-        var stageOpts = STAGES.map(function(opt){ return '<option value="' + esc(opt) + '"' + (l.status === opt ? ' selected' : '') + '>' + esc(opt) + '</option>'; }).join("");
-        return '<div class="kanban-card" draggable="true" data-drag-id="' + esc(l.id) + '" data-open="' + esc(l.id) + '">'
-          + '<div class="kc-name">' + esc(l.name) + prio + '</div>'
-          + '<div class="kc-meta">' + esc(l.studio || l.category || "Photographer") + (l.dealValue ? ' · <strong>' + fmtMoney(l.dealValue) + '</strong>' : '') + '</div>'
-          + (l.notes ? '<div class="note-preview" style="max-width:100%">' + esc(l.notes) + '</div>' : '')
-          + '<div class="kc-foot">'
-          + renderFollowUpBadge(l)
-          + '<select class="stage-select ' + stageClass(l.status) + '" data-kanban-stage="' + esc(l.id) + '" style="height:1.75rem;font-size:11px">' + stageOpts + '</select>'
-          + '</div>'
+    grid.innerHTML = STAGES.map(function(st){
+      var list = filtered.filter(function(l){ return l.status === st; });
+      var sum = list.reduce(function(a, b){ return a + (b.dealValue || 0); }, 0);
+      var cards = list.slice(0, 50).map(function(l){
+        var prio = l.priority && l.priority !== "Normal" ? '<span class="prio-dot prio-' + esc(l.priority) + '">' + esc(l.priority) + '</span>' : "";
+        return '<div class="k-card" draggable="true" data-drag-id="' + esc(l.id) + '" data-open="' + esc(l.id) + '">'
+          + '<div class="lc-name" style="font-size:13px">' + esc(l.name) + prio + '</div>'
+          + '<div class="lc-sub">' + esc(l.studio || l.category || "Photographer") + (l.dealValue ? ' · <strong>' + fmtMoney(l.dealValue) + '</strong>' : '') + '</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;font-size:11px;color:var(--muted)"><span>' + esc(l.whatsapp) + '</span>' + renderDueBadge(l) + '</div>'
           + '</div>';
       }).join("");
-
-      colsHtml += '<div class="kanban-col" data-drop-stage="' + esc(st) + '">'
-        + '<div class="kanban-col-head"><span>' + esc(st) + (colSum ? ' <small style="color:var(--accent)">(' + fmtMoney(colSum) + ')</small>' : '') + '</span><span class="cnt">' + colLeads.length + '</span></div>'
-        + '<div class="kanban-list">' + (cardsHtml || '<p style="font-size:12px;color:var(--dim);text-align:center;margin:2rem 0">No leads</p>') + '</div>'
+      return '<div class="k-col" data-drop-stage="' + esc(st) + '">'
+        + '<div class="k-head"><span>' + esc(st) + (sum ? ' <small style="color:var(--gold-dark)">(' + fmtMoney(sum) + ')</small>' : '') + '</span><span class="badge">' + list.length + '</span></div>'
+        + '<div class="k-list">' + (cards || '<p style="font-size:12px;color:var(--muted);text-align:center;margin:2rem 0">No leads</p>') + '</div>'
         + '</div>';
-    });
-    grid.innerHTML = colsHtml;
+    }).join("");
   }
 
   function persistLeadUpdate(id, updates, silent){
     var leads = getLeads();
     var idx = leads.findIndex(function(l){ return l.id === id; });
     if (idx === -1) return;
-    var existing = leads[idx];
-    var now = new Date().toISOString();
+    var existing = leads[idx], now = new Date().toISOString();
     var updated = Object.assign({}, existing, updates, { updatedAt: now });
     var acts = Array.isArray(existing.activities) ? existing.activities.slice(0, 19) : [];
-    if (updates.status && updates.status !== existing.status) {
-      acts.unshift({ at: now, text: "Stage changed to " + updates.status });
-    }
-    if (updates.activityNote && updates.activityNote.trim()) {
-      acts.unshift({ at: now, text: updates.activityNote.trim() });
-      delete updated.activityNote;
-    }
+    if (updates.status && updates.status !== existing.status) acts.unshift({ at: now, text: "Moved to " + updates.status });
+    if (updates.activityNote && updates.activityNote.trim()) { acts.unshift({ at: now, text: updates.activityNote.trim() }); delete updated.activityNote; }
     updated.activities = acts.slice(0, 20);
     leads[idx] = updated;
-    saveLeads(leads);
-    updateKpis();
-    renderTable();
-
+    saveLeads(leads); updateKpis(); renderTable();
     if (window.fetch) {
       fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({
-          action: "update_lead",
-          id: id,
-          key: getActiveKey()
-        }, updates))
-      }).then(function(res){
-        if (res.ok && !silent) showToast("Saved to CRM");
-      }).catch(function(){});
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.assign({ action: "update_lead", id: id, key: getActiveKey() }, updates))
+      }).then(function(res){ if (res.ok && !silent) showToast("Saved"); }).catch(function(){});
     }
   }
 
+  function renderStepper(activeStage){
+    document.getElementById("editStatus").value = activeStage;
+    document.getElementById("stageStepper").innerHTML = STAGES.map(function(st){
+      return '<button type="button" class="step-btn ' + stageClass(st) + (st === activeStage ? ' active' : '') + '" data-step="' + esc(st) + '">' + esc(st) + '</button>';
+    }).join("");
+  }
+
   function openLeadDrawer(id){
-    var lead = getLeads().find(function(l){ return l.id === id; });
-    if (!lead) return;
-    document.getElementById("editLeadId").value = lead.id;
-    document.getElementById("drawerTitle").textContent = lead.name;
-    document.getElementById("drawerSub").textContent = "Added " + timeAgo(lead.createdAt) + (lead.lastContactedAt ? " · Last contacted " + timeAgo(lead.lastContactedAt) : "");
-    document.getElementById("editStatus").value = lead.status || "New";
-    document.getElementById("editPriority").value = lead.priority || "Normal";
-    document.getElementById("editDealValue").value = lead.dealValue || "";
-    document.getElementById("editFollowUp").value = lead.followUpAt || "";
-    document.getElementById("editSource").value = lead.source || "Waitlist";
-    document.getElementById("editTags").value = (lead.tags || []).join(", ");
-    document.getElementById("editName").value = lead.name || "";
-    document.getElementById("editStudio").value = lead.studio || "";
-    document.getElementById("editWhatsapp").value = lead.whatsapp || "";
-    document.getElementById("editInstagram").value = lead.instagram || "";
-    document.getElementById("editEmail").value = lead.email || "";
-    document.getElementById("editCategory").value = lead.category || "Wedding Photographer";
-    document.getElementById("editNotes").value = lead.notes || "";
+    var l = getLeads().find(function(x){ return x.id === id; });
+    if (!l) return;
+    var inits = (l.name || "WL").split(/\s+/).map(function(w){ return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
+    document.getElementById("editLeadId").value = l.id;
+    document.getElementById("drawerAvatar").textContent = inits;
+    document.getElementById("drawerTitle").textContent = l.name;
+    document.getElementById("drawerSub").textContent = (l.studio || l.category || "Photographer") + " · Added " + timeAgo(l.createdAt);
+    renderStepper(l.status || "New");
+    document.getElementById("editPriority").value = l.priority || "Normal";
+    document.getElementById("editDealValue").value = l.dealValue || "";
+    document.getElementById("editFollowUp").value = l.followUpAt || "";
+    document.getElementById("editSource").value = l.source || "Waitlist";
+    document.getElementById("editTags").value = (l.tags || []).join(", ");
+    document.getElementById("editName").value = l.name || "";
+    document.getElementById("editStudio").value = l.studio || "";
+    document.getElementById("editWhatsapp").value = l.whatsapp || "";
+    document.getElementById("editInstagram").value = l.instagram || "";
+    document.getElementById("editEmail").value = l.email || "";
+    document.getElementById("editCategory").value = l.category || "Wedding Photographer";
+    document.getElementById("editNotes").value = l.notes || "";
     document.getElementById("editActivityNote").value = "";
 
-    var cleanPhone = (lead.whatsapp || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
-    var telPhone = (lead.whatsapp || "").replace(/[^\d+]/g, "");
-    var firstName = lead.name ? lead.name.split(" ")[0] : "there";
-    var templates = [
-      { label: "📞 Call Now", href: "tel:" + telPhone, sameTab: true },
-      { label: "👋 WA Intro", href: "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("Hi " + firstName + "! Thanks for joining Dreamshooter. We're onboarding studios onto https://dreamshooter.grooci.com/ — would love to show you a quick 2-min demo!") },
-      { label: "🎥 WA Demo", href: "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("Hi " + firstName + "! Can we do a quick 5-min walkthrough of Dreamshooter AI Face Search & Wedding Galleries today?") },
-      { label: "🚀 WA Onboarding", href: "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("Hi " + firstName + "! Your Dreamshooter account is ready. Get started at https://dreamshooter.grooci.com/") }
-    ];
-    document.getElementById("waTemplateChips").innerHTML = templates.map(function(t){
-      return '<a class="chip-btn" ' + (t.sameTab ? '' : 'target="_blank" rel="noreferrer" ') + 'href="' + t.href + '" data-contacted="' + esc(lead.id) + '">' + esc(t.label) + '</a>';
-    }).join("");
+    var phone = (l.whatsapp || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+    var tel = (l.whatsapp || "").replace(/[^\d+]/g, "");
+    var fn = l.name ? l.name.split(" ")[0] : "there";
+    var igHtml = "";
+    if (l.instagram && l.instagram.trim()) {
+      var ig = l.instagram.trim();
+      var igUrl = ig.indexOf("http") === 0 ? ig : "https://instagram.com/" + ig.replace(/^@/, "");
+      igHtml = '<a href="' + esc(igUrl) + '" target="_blank" rel="noreferrer" class="btn">Instagram ↗</a>';
+    }
+    document.getElementById("quickConnectRow").innerHTML =
+      '<a href="https://wa.me/' + phone + '?text=' + encodeURIComponent("Hi " + fn + "! Thanks for joining Dreamshooter. Ready for a quick walkthrough on https://dreamshooter.grooci.com/ ?") + '" target="_blank" rel="noreferrer" class="btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
+      + '<a href="tel:' + tel + '" class="btn call" data-contacted="' + esc(l.id) + '">Call</a>'
+      + '<button type="button" class="btn" data-copy="' + esc(l.whatsapp) + '">Copy #</button>'
+      + igHtml;
 
-    var acts = Array.isArray(lead.activities) && lead.activities.length ? lead.activities : [{ at: lead.createdAt, text: "Joined waitlist" }];
+    var acts = Array.isArray(l.activities) && l.activities.length ? l.activities : [{ at: l.createdAt, text: "Joined waitlist" }];
     document.getElementById("activityList").innerHTML = acts.map(function(a){
       var dtStr = a.at ? new Date(a.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
-      return '<div class="activity-item"><span class="at">' + esc(dtStr) + '</span>' + esc(a.text) + '</div>';
+      return '<div class="tl-item"><span>' + esc(dtStr) + '</span>' + esc(a.text) + '</div>';
     }).join("");
 
     document.getElementById("leadDrawerBackdrop").classList.add("open");
@@ -1026,59 +964,36 @@ tr:hover td{background:#faf8f2}
 
   function closeLeadDrawer(){ document.getElementById("leadDrawerBackdrop").classList.remove("open"); }
 
-  function isAuthed(){
-    try { if (sessionStorage.getItem(AUTH_KEY) === "true") return true; } catch(e){}
-    try { if (localStorage.getItem(AUTH_KEY) === "true") return true; } catch(e){}
-    return false;
-  }
-
+  function isAuthed(){ try { return sessionStorage.getItem(AUTH_KEY) === "true" || localStorage.getItem(AUTH_KEY) === "true"; } catch(e){ return false; } }
   function setAuthed(val, key){
-    try { sessionStorage.setItem(AUTH_KEY, val ? "true" : "false"); } catch(e){}
-    try { localStorage.setItem(AUTH_KEY, val ? "true" : "false"); } catch(e){}
-    if (key) {
-      try { sessionStorage.setItem("dreamshooter_admin_key", key); } catch(e){}
-      try { localStorage.setItem("dreamshooter_admin_key", key); } catch(e){}
-    }
+    try { sessionStorage.setItem(AUTH_KEY, val ? "true" : "false"); localStorage.setItem(AUTH_KEY, val ? "true" : "false"); } catch(e){}
+    if (key) { try { sessionStorage.setItem("dreamshooter_admin_key", key); localStorage.setItem("dreamshooter_admin_key", key); } catch(e){} }
   }
 
   function checkAuth(){
-    if (isAuthed()) {
-      document.getElementById("authBox").style.display = "none";
-      document.getElementById("dashBox").style.display = "block";
-      document.getElementById("logoutBtn").style.display = "inline-flex";
-      document.getElementById("addLeadBtn").style.display = "inline-flex";
-      updateKpis();
-      renderTable();
-      syncCloudLeads();
-    } else {
-      document.getElementById("authBox").style.display = "block";
-      document.getElementById("dashBox").style.display = "none";
-      document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("addLeadBtn").style.display = "none";
-    }
+    var ok = isAuthed();
+    document.getElementById("authBox").style.display = ok ? "none" : "block";
+    document.getElementById("dashBox").style.display = ok ? "block" : "none";
+    document.getElementById("logoutBtn").style.display = ok ? "inline-flex" : "none";
+    document.getElementById("addLeadBtn").style.display = ok ? "inline-flex" : "none";
+    if (ok) { updateKpis(); renderTable(); syncCloudLeads(); }
   }
 
   function syncCloudLeads(){
-    var key = getActiveKey();
-    if (window.fetch) {
-      fetch("/api/waitlist?key=" + encodeURIComponent(key))
-        .then(function(res){ return res.ok ? res.json() : null; })
-        .then(function(data){
-          if (data && Array.isArray(data.entries)) {
-            var local = getLeads();
-            var map = {};
-            data.entries.concat(local).forEach(function(item){
-              var norm = normalizeLead(item);
-              if (norm && norm.id && !map[norm.id]) map[norm.id] = norm;
-            });
-            var merged = [];
-            for (var k in map) merged.push(map[k]);
-            saveLeads(merged);
-            updateKpis();
-            renderTable();
-          }
-        }).catch(function(){});
-    }
+    if (!window.fetch) return;
+    fetch("/api/waitlist?key=" + encodeURIComponent(getActiveKey()))
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(data){
+        if (data && Array.isArray(data.entries)) {
+          var map = {}, merged = [];
+          data.entries.concat(getLeads()).forEach(function(item){
+            var norm = normalizeLead(item);
+            if (norm && norm.id && !map[norm.id]) map[norm.id] = norm;
+          });
+          for (var k in map) merged.push(map[k]);
+          saveLeads(merged); updateKpis(); renderTable();
+        }
+      }).catch(function(){});
   }
 
   function unlock(pw){
@@ -1088,63 +1003,35 @@ tr:hover td{background:#faf8f2}
     var localPw = "admin";
     try { localPw = (localStorage.getItem("dreamshooter_admin_pw") || "admin").trim(); } catch(e){}
     var isMatch = (cleaned.toLowerCase() === localPw.toLowerCase()) || (cleaned === localPw);
-
-    function onAuthSuccess(validKey){ setAuthed(true, validKey); err.style.display = "none"; checkAuth(); }
-    function onAuthFail(){ err.textContent = "Incorrect passcode. Access denied."; err.style.display = ""; }
+    function ok(k){ setAuthed(true, k); err.style.display = "none"; checkAuth(); }
+    function fail(){ err.textContent = "Incorrect passcode. Access denied."; err.style.display = ""; }
 
     if (window.fetch) {
-      fetch("/api/waitlist?key=" + encodeURIComponent(cleaned))
-        .then(function(res){
-          if (res.status === 200) {
-            try { localStorage.setItem("dreamshooter_admin_pw", cleaned); localStorage.setItem("dreamshooter_admin_key", cleaned); sessionStorage.setItem("dreamshooter_admin_key", cleaned); } catch(e){}
-            onAuthSuccess(cleaned);
-          } else if (res.status === 401) { onAuthFail(); }
-          else { if (isMatch) onAuthSuccess(cleaned); else onAuthFail(); }
-        })
-        .catch(function(){ if (isMatch) onAuthSuccess(cleaned); else onAuthFail(); });
-    } else { if (isMatch) onAuthSuccess(cleaned); else onAuthFail(); }
+      fetch("/api/waitlist?key=" + encodeURIComponent(cleaned)).then(function(res){
+        if (res.status === 200) {
+          try { localStorage.setItem("dreamshooter_admin_pw", cleaned); localStorage.setItem("dreamshooter_admin_key", cleaned); sessionStorage.setItem("dreamshooter_admin_key", cleaned); } catch(e){}
+          ok(cleaned);
+        } else if (res.status === 401) { fail(); }
+        else { isMatch ? ok(cleaned) : fail(); }
+      }).catch(function(){ isMatch ? ok(cleaned) : fail(); });
+    } else { isMatch ? ok(cleaned) : fail(); }
   }
 
-  // Passcode drawer
-  var pwDrawer = document.getElementById("pwDrawer");
-  var pwMsg = document.getElementById("pwMsg");
-  function closePwDrawer(){ pwDrawer.style.display = "none"; pwMsg.style.display = "none"; document.getElementById("changePwForm").reset(); }
-  document.getElementById("changePwBtn").addEventListener("click", function(){
-    pwDrawer.style.display = pwDrawer.style.display === "block" ? "none" : "block";
-  });
-  document.getElementById("cancelPwBtn").addEventListener("click", closePwDrawer);
-  document.getElementById("closePwDrawerBtn").addEventListener("click", closePwDrawer);
-  document.getElementById("changePwForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var curVal = document.getElementById("currentPwInp").value.trim();
-    var newVal = document.getElementById("newPwInp").value.trim();
-    var confVal = document.getElementById("confirmPwInp").value.trim();
-    var activeKey = getActiveKey();
-    if (curVal.toLowerCase() !== activeKey.toLowerCase() && curVal !== activeKey) {
-      pwMsg.style.display = "block"; pwMsg.style.color = "#b91c1c"; pwMsg.textContent = "❌ Current passcode is incorrect."; return;
-    }
-    if (newVal.length < 4 || newVal !== confVal) {
-      pwMsg.style.display = "block"; pwMsg.style.color = "#b91c1c"; pwMsg.textContent = "❌ Passcodes must match and be 4+ chars."; return;
-    }
-    try { localStorage.setItem("dreamshooter_admin_pw", newVal); localStorage.setItem("dreamshooter_admin_key", newVal); sessionStorage.setItem("dreamshooter_admin_key", newVal); } catch(e){}
-    pwMsg.style.display = "block"; pwMsg.style.color = "#15803d"; pwMsg.textContent = "✅ Passcode updated.";
-    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "change_passcode", currentKey: curVal, newKey: newVal }) }).catch(function(){});
-    setTimeout(closePwDrawer, 1400);
-  });
-
-  // Auth events
+  // Events
   document.getElementById("authForm").addEventListener("submit", function(e){ e.preventDefault(); unlock(document.getElementById("authInput").value); });
-  document.getElementById("logoutBtn").addEventListener("click", function(){
-    setAuthed(false); try { sessionStorage.removeItem(AUTH_KEY); localStorage.removeItem(AUTH_KEY); } catch(e){} checkAuth();
-  });
-  document.getElementById("togglePwBtn").addEventListener("click", function(e){
-    e.preventDefault();
-    var inp = document.getElementById("authInput");
-    inp.type = inp.type === "password" ? "text" : "password";
-    this.textContent = inp.type === "password" ? "👁️" : "🙈";
-  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){ setAuthed(false); try { sessionStorage.removeItem(AUTH_KEY); localStorage.removeItem(AUTH_KEY); } catch(e){} checkAuth(); });
+  document.getElementById("togglePwBtn").addEventListener("click", function(){ var i = document.getElementById("authInput"); i.type = i.type === "password" ? "text" : "password"; });
 
-  // Filters, sorting, pagination
+  // Filters & More Menu
+  document.getElementById("toggleFiltersBtn").addEventListener("click", function(){ document.getElementById("filtersDrawer").classList.toggle("open"); });
+  document.getElementById("clearFiltersBtn").addEventListener("click", function(){
+    document.getElementById("catFilter").value = ""; document.getElementById("prioFilter").value = ""; document.getElementById("sortSelect").value = "newest";
+    currentPage = 1; renderTable();
+  });
+  var morePop = document.getElementById("moreMenuPop");
+  document.getElementById("moreMenuBtn").addEventListener("click", function(e){ e.stopPropagation(); morePop.classList.toggle("open"); });
+  document.addEventListener("click", function(){ morePop.classList.remove("open"); });
+
   ["searchInput", "catFilter", "prioFilter", "sortSelect"].forEach(function(id){
     document.getElementById(id).addEventListener(id === "searchInput" ? "input" : "change", function(){ currentPage = 1; renderTable(); });
   });
@@ -1153,139 +1040,84 @@ tr:hover td{background:#faf8f2}
   document.getElementById("nextPageBtn").addEventListener("click", function(){ currentPage++; renderTable(); });
 
   document.getElementById("stageTabs").addEventListener("click", function(e){
-    var btn = e.target.closest("[data-stage]");
-    if (!btn) return;
-    activeStageFilter = btn.getAttribute("data-stage");
-    currentPage = 1;
-    document.querySelectorAll(".stage-tab").forEach(function(t){ t.classList.remove("active"); });
-    btn.classList.add("active");
-    renderTable();
+    var b = e.target.closest("[data-stage]"); if (!b) return;
+    activeStageFilter = b.getAttribute("data-stage"); currentPage = 1;
+    document.querySelectorAll(".tab-pill").forEach(function(t){ t.classList.remove("active"); });
+    b.classList.add("active"); renderTable();
   });
 
   document.getElementById("viewTableBtn").addEventListener("click", function(){
-    currentView = "table";
-    this.classList.add("active");
-    document.getElementById("viewKanbanBtn").classList.remove("active");
-    document.getElementById("tableWrap").style.display = "block";
-    document.getElementById("mobileCards").classList.add("active-view");
-    document.getElementById("kanbanWrap").classList.remove("show");
-    renderTable();
+    currentView = "table"; this.classList.add("active"); document.getElementById("viewKanbanBtn").classList.remove("active");
+    document.getElementById("tableWrap").style.display = "block"; document.getElementById("mobileCards").classList.add("active-view");
+    document.getElementById("kanbanWrap").classList.remove("show"); renderTable();
   });
-
   document.getElementById("viewKanbanBtn").addEventListener("click", function(){
-    currentView = "kanban";
-    this.classList.add("active");
-    document.getElementById("viewTableBtn").classList.remove("active");
-    document.getElementById("tableWrap").style.display = "none";
-    document.getElementById("mobileCards").classList.remove("active-view");
-    document.getElementById("kanbanWrap").classList.add("show");
-    renderTable();
+    currentView = "kanban"; this.classList.add("active"); document.getElementById("viewTableBtn").classList.remove("active");
+    document.getElementById("tableWrap").style.display = "none"; document.getElementById("mobileCards").classList.remove("active-view");
+    document.getElementById("kanbanWrap").classList.add("show"); renderTable();
   });
 
-  // Delegated interactions for both table & mobile cards
+  // List & Card click delegation
   document.getElementById("selectAllChk").addEventListener("change", function(){
-    var checked = this.checked;
-    getFilteredAndSortedLeads(getLeads()).forEach(function(l){ selectedIds[l.id] = checked; });
-    renderTable();
+    var c = this.checked; getFilteredAndSortedLeads(getLeads()).forEach(function(l){ selectedIds[l.id] = c; }); renderTable();
   });
-
-  function handleListChange(e){
-    var chk = e.target.closest("[data-chk]");
-    if (chk) { selectedIds[chk.getAttribute("data-chk")] = chk.checked; updateBulkBar(); return; }
-    var stSel = e.target.closest("[data-stage-id]");
-    if (stSel) { persistLeadUpdate(stSel.getAttribute("data-stage-id"), { status: stSel.value }, false); }
+  function onListChange(e){ var chk = e.target.closest("[data-chk]"); if (chk) { selectedIds[chk.getAttribute("data-chk")] = chk.checked; updateBulkBar(); } }
+  function onListClick(e){
+    var cp = e.target.closest("[data-copy]");
+    if (cp) { if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-copy")); showToast("Copied " + cp.getAttribute("data-copy")); return; }
+    var ct = e.target.closest("[data-contacted]");
+    if (ct) { persistLeadUpdate(ct.getAttribute("data-contacted"), { lastContactedAt: new Date().toISOString(), activityNote: "Contacted via " + ct.textContent.trim() }, true); return; }
+    var op = e.target.closest("[data-open]");
+    if (op) openLeadDrawer(op.getAttribute("data-open"));
   }
-  function handleListClick(e){
-    var copyBtn = e.target.closest("[data-copy]");
-    if (copyBtn) {
-      var val = copyBtn.getAttribute("data-copy");
-      if (navigator.clipboard) navigator.clipboard.writeText(val).then(function(){ showToast("Copied " + val); });
-      else showToast(val);
-      return;
-    }
-    var contactBtn = e.target.closest("[data-contacted]");
-    if (contactBtn) {
-      var cid = contactBtn.getAttribute("data-contacted");
-      persistLeadUpdate(cid, { lastContactedAt: new Date().toISOString(), activityNote: "Contacted via " + contactBtn.textContent.trim() }, true);
-      return;
-    }
-    var openEl = e.target.closest("[data-open]");
-    if (openEl) { openLeadDrawer(openEl.getAttribute("data-open")); return; }
-    var del = e.target.closest("[data-del]");
-    if (del && confirm("Delete this lead permanently?")) deleteLeadById(del.getAttribute("data-del"));
-  }
+  document.getElementById("tableBody").addEventListener("change", onListChange);
+  document.getElementById("tableBody").addEventListener("click", onListClick);
+  document.getElementById("mobileCards").addEventListener("change", onListChange);
+  document.getElementById("mobileCards").addEventListener("click", onListClick);
 
-  document.getElementById("tableBody").addEventListener("change", handleListChange);
-  document.getElementById("tableBody").addEventListener("click", handleListClick);
-  document.getElementById("mobileCards").addEventListener("change", handleListChange);
-  document.getElementById("mobileCards").addEventListener("click", handleListClick);
+  // Kanban drag & click
+  var dragId = null, kGrid = document.getElementById("kanbanGrid");
+  kGrid.addEventListener("dragstart", function(e){ var c = e.target.closest("[data-drag-id]"); if (c) dragId = c.getAttribute("data-drag-id"); });
+  kGrid.addEventListener("dragover", function(e){ if (e.target.closest("[data-drop-stage]")) e.preventDefault(); });
+  kGrid.addEventListener("drop", function(e){ var col = e.target.closest("[data-drop-stage]"); if (col && dragId) { e.preventDefault(); persistLeadUpdate(dragId, { status: col.getAttribute("data-drop-stage") }, false); dragId = null; } });
+  kGrid.addEventListener("click", function(e){ var c = e.target.closest("[data-open]"); if (c) openLeadDrawer(c.getAttribute("data-open")); });
 
-  // Kanban drag & drop + mobile stage dropdown + click
-  var draggedId = null;
-  var kanbanGrid = document.getElementById("kanbanGrid");
-  kanbanGrid.addEventListener("dragstart", function(e){
-    var card = e.target.closest("[data-drag-id]");
-    if (card) draggedId = card.getAttribute("data-drag-id");
-  });
-  kanbanGrid.addEventListener("dragover", function(e){ if (e.target.closest("[data-drop-stage]")) e.preventDefault(); });
-  kanbanGrid.addEventListener("drop", function(e){
-    var col = e.target.closest("[data-drop-stage]");
-    if (col && draggedId) {
-      e.preventDefault();
-      persistLeadUpdate(draggedId, { status: col.getAttribute("data-drop-stage") }, false);
-      draggedId = null;
-    }
-  });
-  kanbanGrid.addEventListener("change", function(e){
-    var sel = e.target.closest("[data-kanban-stage]");
-    if (sel) { e.stopPropagation(); persistLeadUpdate(sel.getAttribute("data-kanban-stage"), { status: sel.value }, false); }
-  });
-  kanbanGrid.addEventListener("click", function(e){
-    if (e.target.closest("select")) return;
-    var card = e.target.closest("[data-open]");
-    if (card) openLeadDrawer(card.getAttribute("data-open"));
-  });
-
-  // Bulk actions
-  document.getElementById("bulkClearBtn").addEventListener("click", function(){
-    selectedIds = {}; document.getElementById("selectAllChk").checked = false; renderTable();
-  });
+  // Bulk
+  document.getElementById("bulkClearBtn").addEventListener("click", function(){ selectedIds = {}; document.getElementById("selectAllChk").checked = false; renderTable(); });
   document.getElementById("bulkApplyBtn").addEventListener("click", function(){
-    var newStage = document.getElementById("bulkStageSelect").value;
-    if (!newStage) return;
-    var ids = Object.keys(selectedIds).filter(function(k){ return selectedIds[k]; });
-    if (!ids.length) return;
-    var idSet = {}; ids.forEach(function(id){ idSet[id] = true; });
+    var st = document.getElementById("bulkStageSelect").value; if (!st) return;
+    var ids = Object.keys(selectedIds).filter(function(k){ return selectedIds[k]; }); if (!ids.length) return;
+    var set = {}; ids.forEach(function(i){ set[i] = true; });
     var leads = getLeads(), now = new Date().toISOString();
-    leads.forEach(function(l){
-      if (idSet[l.id]) { l.status = newStage; l.updatedAt = now; l.activities.unshift({ at: now, text: "Bulk moved to " + newStage }); }
-    });
-    saveLeads(leads); selectedIds = {}; document.getElementById("selectAllChk").checked = false;
-    updateKpis(); renderTable(); showToast("Moved " + ids.length + " leads to " + newStage);
-    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "bulk_update", ids: ids, status: newStage, key: getActiveKey() }) }).catch(function(){});
+    leads.forEach(function(l){ if (set[l.id]) { l.status = st; l.updatedAt = now; l.activities.unshift({ at: now, text: "Bulk moved to " + st }); } });
+    saveLeads(leads); selectedIds = {}; document.getElementById("selectAllChk").checked = false; updateKpis(); renderTable(); showToast("Moved " + ids.length + " leads");
+    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "bulk_update", ids: ids, status: st, key: getActiveKey() }) }).catch(function(){});
   });
   document.getElementById("bulkDeleteBtn").addEventListener("click", function(){
     var ids = Object.keys(selectedIds).filter(function(k){ return selectedIds[k]; });
-    if (!ids.length || !confirm("Permanently delete " + ids.length + " selected leads?")) return;
-    var idSet = {}; ids.forEach(function(id){ idSet[id] = true; });
-    saveLeads(getLeads().filter(function(l){ return !idSet[l.id]; }));
-    selectedIds = {}; document.getElementById("selectAllChk").checked = false;
-    updateKpis(); renderTable(); showToast("Deleted " + ids.length + " leads");
+    if (!ids.length || !confirm("Delete " + ids.length + " selected leads?")) return;
+    var set = {}; ids.forEach(function(i){ set[i] = true; });
+    saveLeads(getLeads().filter(function(l){ return !set[l.id]; }));
+    selectedIds = {}; document.getElementById("selectAllChk").checked = false; updateKpis(); renderTable(); showToast("Deleted " + ids.length + " leads");
     if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "bulk_delete", ids: ids, key: getActiveKey() }) }).catch(function(){});
   });
 
-  // Drawer events
+  // Drawer interactions
   document.getElementById("closeDrawerBtn").addEventListener("click", closeLeadDrawer);
   document.getElementById("drawerCancelBtn").addEventListener("click", closeLeadDrawer);
   document.getElementById("leadDrawerBackdrop").addEventListener("click", function(e){ if (e.target === this) closeLeadDrawer(); });
-  document.getElementById("waTemplateChips").addEventListener("click", function(e){
-    var btn = e.target.closest("[data-contacted]");
-    if (btn) persistLeadUpdate(btn.getAttribute("data-contacted"), { lastContactedAt: new Date().toISOString(), activityNote: "Contacted (" + btn.textContent.trim() + ")" }, true);
+  document.getElementById("stageStepper").addEventListener("click", function(e){
+    var b = e.target.closest("[data-step]"); if (b) renderStepper(b.getAttribute("data-step"));
+  });
+  document.getElementById("quickConnectRow").addEventListener("click", function(e){
+    var cp = e.target.closest("[data-copy]");
+    if (cp) { if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-copy")); showToast("Copied " + cp.getAttribute("data-copy")); return; }
+    var ct = e.target.closest("[data-contacted]");
+    if (ct) persistLeadUpdate(ct.getAttribute("data-contacted"), { lastContactedAt: new Date().toISOString(), activityNote: "Contacted via " + ct.textContent.trim() }, true);
   });
   document.querySelectorAll("[data-add-days]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var days = parseInt(this.getAttribute("data-add-days"), 10);
-      var inp = document.getElementById("editFollowUp");
+      var days = parseInt(this.getAttribute("data-add-days"), 10), inp = document.getElementById("editFollowUp");
       if (!days) { inp.value = ""; return; }
       var d = new Date(); d.setDate(d.getDate() + days);
       inp.value = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
@@ -1295,14 +1127,13 @@ tr:hover td{background:#faf8f2}
   document.getElementById("leadEditForm").addEventListener("submit", function(e){
     e.preventDefault();
     var id = document.getElementById("editLeadId").value;
-    var tags = document.getElementById("editTags").value.split(",").map(function(t){ return t.trim(); }).filter(Boolean);
     persistLeadUpdate(id, {
       status: document.getElementById("editStatus").value,
       priority: document.getElementById("editPriority").value,
       dealValue: Number(document.getElementById("editDealValue").value) || 0,
       followUpAt: document.getElementById("editFollowUp").value,
       source: document.getElementById("editSource").value,
-      tags: tags,
+      tags: document.getElementById("editTags").value.split(",").map(function(t){ return t.trim(); }).filter(Boolean),
       name: document.getElementById("editName").value.trim(),
       studio: document.getElementById("editStudio").value.trim(),
       whatsapp: document.getElementById("editWhatsapp").value.trim(),
@@ -1315,41 +1146,36 @@ tr:hover td{background:#faf8f2}
     closeLeadDrawer();
   });
 
-  function deleteLeadById(id){
-    saveLeads(getLeads().filter(function(l){ return l.id !== id; }));
-    delete selectedIds[id]; updateKpis(); renderTable(); showToast("Lead deleted");
-    if (window.fetch) fetch("/api/waitlist?id=" + encodeURIComponent(id) + "&key=" + encodeURIComponent(getActiveKey()), { method: "DELETE" }).catch(function(){});
-  }
   document.getElementById("drawerDeleteBtn").addEventListener("click", function(){
     var id = document.getElementById("editLeadId").value;
-    if (id && confirm("Permanently delete this lead?")) { deleteLeadById(id); closeLeadDrawer(); }
+    if (!id || !confirm("Permanently delete this lead?")) return;
+    saveLeads(getLeads().filter(function(l){ return l.id !== id; }));
+    delete selectedIds[id]; updateKpis(); renderTable(); closeLeadDrawer(); showToast("Lead deleted");
+    if (window.fetch) fetch("/api/waitlist?id=" + encodeURIComponent(id) + "&key=" + encodeURIComponent(getActiveKey()), { method: "DELETE" }).catch(function(){});
   });
 
-  // Add Lead Modal + Duplicate check
+  // Add Lead Modal
   var addModal = document.getElementById("addLeadModal");
   document.getElementById("addLeadBtn").addEventListener("click", function(){ document.getElementById("dupWarn").style.display = "none"; addModal.classList.add("open"); });
   document.getElementById("closeAddModalBtn").addEventListener("click", function(){ addModal.classList.remove("open"); });
   document.getElementById("cancelAddModalBtn").addEventListener("click", function(){ addModal.classList.remove("open"); });
   addModal.addEventListener("click", function(e){ if (e.target === addModal) addModal.classList.remove("open"); });
   document.getElementById("newWhatsapp").addEventListener("input", function(){
-    var d = normalizePhoneDigits(this.value);
-    var dup = d.length >= 8 ? getLeads().find(function(l){ return normalizePhoneDigits(l.whatsapp) === d; }) : null;
+    var d = normalizePhoneDigits(this.value), dup = d.length >= 8 ? getLeads().find(function(l){ return normalizePhoneDigits(l.whatsapp) === d; }) : null;
     var w = document.getElementById("dupWarn");
-    if (dup) { w.style.display = "block"; w.textContent = "⚠️ Duplicate warning: " + dup.name + " already uses this number."; }
-    else { w.style.display = "none"; }
+    w.style.display = dup ? "block" : "none";
+    if (dup) w.textContent = "Duplicate warning: " + dup.name + " already uses this number.";
   });
-
   document.getElementById("addLeadForm").addEventListener("submit", function(e){
     e.preventDefault();
     var now = new Date().toISOString();
-    var newRecord = {
+    var rec = {
       id: "wl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
       name: document.getElementById("newName").value.trim(),
       whatsapp: document.getElementById("newWhatsapp").value.trim(),
       studio: document.getElementById("newStudio").value.trim(),
       instagram: document.getElementById("newInstagram").value.trim(),
-      email: document.getElementById("newEmail").value.trim(),
-      category: document.getElementById("newCategory").value,
+      email: "", category: document.getElementById("newCategory").value,
       status: document.getElementById("newStatus").value,
       priority: document.getElementById("newPriority").value,
       dealValue: Number(document.getElementById("newDealValue").value) || 0,
@@ -1357,75 +1183,63 @@ tr:hover td{background:#faf8f2}
       source: document.getElementById("newSource").value,
       followUpAt: document.getElementById("newFollowUp").value,
       notes: document.getElementById("newNotes").value.trim(),
-      createdAt: now, updatedAt: now,
-      activities: [{ at: now, text: "Added manually to CRM" }]
+      createdAt: now, updatedAt: now, activities: [{ at: now, text: "Added manually to CRM" }]
     };
-    var leads = getLeads(); leads.unshift(newRecord); saveLeads(leads);
+    var leads = getLeads(); leads.unshift(rec); saveLeads(leads);
     updateKpis(); renderTable(); addModal.classList.remove("open"); this.reset(); showToast("Lead added");
-    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(newRecord) }).catch(function(){});
+    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) }).catch(function(){});
   });
 
-  // CSV Import
+  // Passcode Modal
+  var pwModal = document.getElementById("pwModal"), pwMsg = document.getElementById("pwMsg");
+  document.getElementById("changePwBtn").addEventListener("click", function(){ pwMsg.style.display = "none"; pwModal.classList.add("open"); });
+  document.getElementById("closePwModalBtn").addEventListener("click", function(){ pwModal.classList.remove("open"); });
+  document.getElementById("cancelPwModalBtn").addEventListener("click", function(){ pwModal.classList.remove("open"); });
+  document.getElementById("changePwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var cur = document.getElementById("currentPwInp").value.trim(), nw = document.getElementById("newPwInp").value.trim(), cf = document.getElementById("confirmPwInp").value.trim(), ak = getActiveKey();
+    if (cur.toLowerCase() !== ak.toLowerCase() && cur !== ak) { pwMsg.style.display = "block"; pwMsg.style.color = "var(--red)"; pwMsg.textContent = "Current passcode is incorrect."; return; }
+    if (nw.length < 4 || nw !== cf) { pwMsg.style.display = "block"; pwMsg.style.color = "var(--red)"; pwMsg.textContent = "New passcodes must match (4+ chars)."; return; }
+    try { localStorage.setItem("dreamshooter_admin_pw", nw); localStorage.setItem("dreamshooter_admin_key", nw); sessionStorage.setItem("dreamshooter_admin_key", nw); } catch(e){}
+    pwMsg.style.display = "block"; pwMsg.style.color = "var(--green)"; pwMsg.textContent = "Passcode updated.";
+    if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "change_passcode", currentKey: cur, newKey: nw }) }).catch(function(){});
+    setTimeout(function(){ pwModal.classList.remove("open"); document.getElementById("changePwForm").reset(); }, 1000);
+  });
+
+  // Sync, Reset, Import, Export
+  document.getElementById("refreshBtn").addEventListener("click", function(){ syncCloudLeads(); showToast("Synced with Cloud"); });
+  document.getElementById("resetBtn").addEventListener("click", function(){ if (confirm("Clear local cache and re-sync?")) { try { localStorage.removeItem(STORAGE_KEY); } catch(e){} syncCloudLeads(); } });
   document.getElementById("importCsvBtn").addEventListener("click", function(){ document.getElementById("csvFileInput").click(); });
   document.getElementById("csvFileInput").addEventListener("change", function(e){
-    var file = e.target.files[0];
-    if (!file) return;
+    var file = e.target.files[0]; if (!file) return;
     var reader = new FileReader();
     reader.onload = function(ev){
       var lines = String(ev.target.result || "").split(/\r?\n/).filter(Boolean);
       if (lines.length < 2) { showToast("CSV needs header + 1 row"); return; }
-      var headers = lines[0].split(",").map(function(h){ return h.replace(/^"|"$/g, "").trim().toLowerCase(); });
-      var idxName = headers.findIndex(function(h){ return h.indexOf("name") !== -1; });
-      var idxWa = headers.findIndex(function(h){ return h.indexOf("whatsapp") !== -1 || h.indexOf("phone") !== -1; });
-      if (idxName === -1 || idxWa === -1) { showToast("CSV needs Name & WhatsApp columns"); return; }
-      var idxIg = headers.findIndex(function(h){ return h.indexOf("insta") !== -1; });
-      var idxStudio = headers.findIndex(function(h){ return h.indexOf("studio") !== -1; });
-      var idxEmail = headers.findIndex(function(h){ return h.indexOf("email") !== -1; });
-      var imported = [];
-      for (var i = 1; i < lines.length && imported.length < 200; i++) {
+      var h = lines[0].split(",").map(function(x){ return x.replace(/^"|"$/g, "").trim().toLowerCase(); });
+      var iN = h.findIndex(function(x){ return x.indexOf("name") !== -1; }), iW = h.findIndex(function(x){ return x.indexOf("whatsapp") !== -1 || x.indexOf("phone") !== -1; });
+      if (iN === -1 || iW === -1) { showToast("CSV needs Name & WhatsApp columns"); return; }
+      var iI = h.findIndex(function(x){ return x.indexOf("insta") !== -1; }), iS = h.findIndex(function(x){ return x.indexOf("studio") !== -1; });
+      var imp = [];
+      for (var i = 1; i < lines.length && imp.length < 200; i++) {
         var cols = lines[i].split(",").map(function(c){ return c.replace(/^"|"$/g, "").trim(); });
-        if (!cols[idxName] || !cols[idxWa]) continue;
-        imported.push({
-          id: "wl_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
-          name: cols[idxName], whatsapp: cols[idxWa],
-          instagram: idxIg !== -1 ? cols[idxIg] : "",
-          studio: idxStudio !== -1 ? cols[idxStudio] : "",
-          email: idxEmail !== -1 ? cols[idxEmail] : "",
-          status: "New", priority: "Normal", source: "Import",
-          createdAt: new Date().toISOString()
-        });
+        if (!cols[iN] || !cols[iW]) continue;
+        imp.push({ id: "wl_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5), name: cols[iN], whatsapp: cols[iW], instagram: iI !== -1 ? cols[iI] : "", studio: iS !== -1 ? cols[iS] : "", status: "New", priority: "Normal", source: "Import", createdAt: new Date().toISOString() });
       }
-      if (!imported.length) { showToast("No valid rows found"); return; }
-      var leads = imported.concat(getLeads());
-      saveLeads(leads); updateKpis(); renderTable(); showToast("Imported " + imported.length + " leads");
-      if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "import_leads", leads: imported, key: getActiveKey() }) }).catch(function(){});
+      if (!imp.length) { showToast("No valid rows"); return; }
+      saveLeads(imp.concat(getLeads())); updateKpis(); renderTable(); showToast("Imported " + imp.length + " leads");
+      if (window.fetch) fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "import_leads", leads: imp, key: getActiveKey() }) }).catch(function(){});
     };
-    reader.readAsText(file);
-    this.value = "";
-  });
-
-  // Sync, Reset, CSV Export
-  document.getElementById("refreshBtn").addEventListener("click", function(){ syncCloudLeads(); showToast("Synced with Cloudflare KV"); });
-  document.getElementById("resetBtn").addEventListener("click", function(){
-    if (confirm("Clear local cache and re-sync from Cloudflare?")) { try { localStorage.removeItem(STORAGE_KEY); } catch(e){} syncCloudLeads(); }
+    reader.readAsText(file); this.value = "";
   });
   document.getElementById("exportBtn").addEventListener("click", function(){
     var leads = getFilteredAndSortedLeads(getLeads());
-    var headers = ["ID","Name","Studio","WhatsApp","Instagram","Email","Category","Stage","Priority","DealValue","Tags","FollowUpDate","Notes","Source","CreatedAt","UpdatedAt"];
+    var headers = ["ID","Name","Studio","WhatsApp","Instagram","Email","Category","Stage","Priority","DealValue","Tags","FollowUpDate","Notes","Source","CreatedAt"];
     var rows = leads.map(function(l){
-      return [
-        l.id, '"'+(l.name||'').replace(/"/g,'""')+'"', '"'+(l.studio||'').replace(/"/g,'""')+'"',
-        '"'+(l.whatsapp||'').replace(/"/g,'""')+'"', '"'+(l.instagram||'').replace(/"/g,'""')+'"',
-        '"'+(l.email||'').replace(/"/g,'""')+'"', '"'+(l.category||'').replace(/"/g,'""')+'"',
-        '"'+(l.status||'New')+'"', '"'+(l.priority||'Normal')+'"', l.dealValue || 0,
-        '"'+(l.tags||[]).join('; ').replace(/"/g,'""')+'"', '"'+(l.followUpAt||'')+'"',
-        '"'+(l.notes||'').replace(/"/g,'""')+'"', '"'+(l.source||'Waitlist')+'"',
-        '"'+(l.createdAt||'')+'"', '"'+(l.updatedAt||'')+'"'
-      ].join(",");
+      return [l.id, '"'+(l.name||'').replace(/"/g,'""')+'"', '"'+(l.studio||'').replace(/"/g,'""')+'"', '"'+(l.whatsapp||'').replace(/"/g,'""')+'"', '"'+(l.instagram||'').replace(/"/g,'""')+'"', '"'+(l.email||'').replace(/"/g,'""')+'"', '"'+(l.category||'').replace(/"/g,'""')+'"', '"'+(l.status||'New')+'"', '"'+(l.priority||'Normal')+'"', l.dealValue||0, '"'+(l.tags||[]).join('; ').replace(/"/g,'""')+'"', '"'+(l.followUpAt||'')+'"', '"'+(l.notes||'').replace(/"/g,'""')+'"', '"'+(l.source||'Waitlist')+'"', '"'+(l.createdAt||'')+'"'].join(",");
     });
     var blob = new Blob(["\uFEFF" + [headers.join(",")].concat(rows).join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a"); a.href = url; a.download = "dreamshooter-crm-" + todayIso() + ".csv";
+    var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "dreamshooter-crm-" + todayIso() + ".csv";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   });
 
