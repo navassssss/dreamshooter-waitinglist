@@ -11,7 +11,7 @@ function jsonResponse(data, status = 200) {
     headers: {
       "Content-Type": "application/json",
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization, x-admin-key"
     }
   });
@@ -44,7 +44,45 @@ export async function onRequestOptions() {
   return jsonResponse({ ok: true });
 }
 
-// POST: Add new waitlist registration OR update admin passcode
+const VALID_STAGES = new Set(["New", "Contacted", "Demo", "Onboarded", "Not Interested"]);
+const VALID_PRIORITIES = new Set(["Normal", "High", "VIP"]);
+
+function normalizeStage(val) {
+  return VALID_STAGES.has(val) ? val : "New";
+}
+
+function normalizePriority(val) {
+  return VALID_PRIORITIES.has(val) ? val : "Normal";
+}
+
+function applyLeadUpdates(existing, updates) {
+  const now = new Date().toISOString();
+  const next = Object.assign({}, existing);
+  if (typeof updates.name === "string" && updates.name.trim()) next.name = updates.name.trim();
+  if (typeof updates.whatsapp === "string" && updates.whatsapp.trim()) next.whatsapp = updates.whatsapp.trim();
+  if (typeof updates.instagram === "string") next.instagram = updates.instagram.trim();
+  if (typeof updates.email === "string") next.email = updates.email.trim();
+  if (typeof updates.studio === "string") next.studio = updates.studio.trim();
+  if (typeof updates.category === "string" && updates.category.trim()) next.category = updates.category.trim();
+  if (typeof updates.source === "string" && updates.source.trim()) next.source = updates.source.trim();
+  if (typeof updates.status === "string") next.status = normalizeStage(updates.status);
+  if (typeof updates.priority === "string") next.priority = normalizePriority(updates.priority);
+  if (typeof updates.notes === "string") next.notes = updates.notes.trim();
+  if (typeof updates.followUpAt === "string") next.followUpAt = updates.followUpAt.trim();
+  next.updatedAt = now;
+
+  const activities = Array.isArray(existing.activities) ? existing.activities.slice(0, 19) : [];
+  if (typeof updates.status === "string" && updates.status !== (existing.status || "New")) {
+    activities.unshift({ at: now, text: `Stage changed to ${next.status}` });
+  }
+  if (typeof updates.activityNote === "string" && updates.activityNote.trim()) {
+    activities.unshift({ at: now, text: updates.activityNote.trim() });
+  }
+  if (activities.length > 0) next.activities = activities.slice(0, 20);
+  return next;
+}
+
+// POST: Add new waitlist/CRM lead, update passcode, or perform CRM updates
 export async function onRequestPost(context) {
   try {
     const data = await context.request.json();
@@ -67,11 +105,89 @@ export async function onRequestPost(context) {
       });
     }
 
-    // Waitlist submission action
+    // Single lead CRM update
+    if (data.action === "update_lead") {
+      const url = new URL(context.request.url);
+      const key = (data.key || url.searchParams.get("key") || context.request.headers.get("x-admin-key") || "").trim();
+      const expected = await getExpectedPasscode(context);
+      if (!isAuthorized(key, expected)) {
+        return jsonResponse({ error: "Unauthorized." }, 401);
+      }
+      if (!data.id) {
+        return jsonResponse({ error: "Lead ID is required." }, 400);
+      }
+
+      if (context.env && context.env.WAITLIST_KV) {
+        const kv = context.env.WAITLIST_KV;
+        const [existingItem, allRaw] = await Promise.all([
+          kv.get(`lead:${data.id}`, { type: "json" }),
+          kv.get("leads_all", { type: "json" })
+        ]);
+        const allLeads = Array.isArray(allRaw) ? allRaw : [];
+        const idxInAll = allLeads.findIndex(x => x && x.id === data.id);
+        const base = existingItem || (idxInAll !== -1 ? allLeads[idxInAll] : null);
+        if (!base) {
+          return jsonResponse({ error: "Lead not found." }, 404);
+        }
+
+        const updated = applyLeadUpdates(base, data);
+        if (idxInAll !== -1) {
+          allLeads[idxInAll] = updated;
+        } else {
+          allLeads.unshift(updated);
+        }
+        await Promise.all([
+          kv.put(`lead:${data.id}`, JSON.stringify(updated)),
+          kv.put("leads_all", JSON.stringify(allLeads))
+        ]);
+        return jsonResponse({ success: true, entry: updated });
+      }
+      return jsonResponse({ success: true, entry: data });
+    }
+
+    // Bulk stage/priority update
+    if (data.action === "bulk_update") {
+      const url = new URL(context.request.url);
+      const key = (data.key || url.searchParams.get("key") || context.request.headers.get("x-admin-key") || "").trim();
+      const expected = await getExpectedPasscode(context);
+      if (!isAuthorized(key, expected)) {
+        return jsonResponse({ error: "Unauthorized." }, 401);
+      }
+      const ids = Array.isArray(data.ids) ? new Set(data.ids) : new Set();
+      if (ids.size === 0) {
+        return jsonResponse({ error: "No lead IDs provided." }, 400);
+      }
+
+      if (context.env && context.env.WAITLIST_KV) {
+        const kv = context.env.WAITLIST_KV;
+        const allRaw = await kv.get("leads_all", { type: "json" });
+        const allLeads = Array.isArray(allRaw) ? allRaw : [];
+        const updatedEntries = [];
+        for (let i = 0; i < allLeads.length; i++) {
+          if (allLeads[i] && ids.has(allLeads[i].id)) {
+            allLeads[i] = applyLeadUpdates(allLeads[i], {
+              status: data.status,
+              priority: data.priority
+            });
+            updatedEntries.push(allLeads[i]);
+          }
+        }
+        await kv.put("leads_all", JSON.stringify(allLeads));
+        // Also update individual lead:<id> records (capped safely for Workers limits)
+        if (updatedEntries.length <= 40) {
+          await Promise.all(updatedEntries.map(u => kv.put(`lead:${u.id}`, JSON.stringify(u))));
+        }
+        return jsonResponse({ success: true, updatedCount: updatedEntries.length });
+      }
+      return jsonResponse({ success: true, updatedCount: ids.size });
+    }
+
+    // Waitlist or manual CRM lead creation
     if (!data.name || !data.name.trim() || !data.whatsapp || !data.whatsapp.trim()) {
       return jsonResponse({ error: "Name and WhatsApp number are required fields." }, 400);
     }
 
+    const now = new Date().toISOString();
     const id = data.id || `wl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const record = {
       id,
@@ -81,7 +197,14 @@ export async function onRequestPost(context) {
       email: (data.email || "").trim(),
       studio: (data.studio || "").trim(),
       category: data.category || "Wedding Photographer",
-      createdAt: data.createdAt || new Date().toISOString()
+      status: normalizeStage(data.status),
+      priority: normalizePriority(data.priority),
+      notes: (data.notes || "").trim(),
+      followUpAt: (data.followUpAt || "").trim(),
+      source: (data.source || "Waitlist").trim(),
+      createdAt: data.createdAt || now,
+      updatedAt: now,
+      activities: [{ at: now, text: data.source === "Manual" ? "Added manually to CRM" : "Joined waitlist" }]
     };
 
     // If Cloudflare KV is bound
