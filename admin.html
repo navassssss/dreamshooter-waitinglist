@@ -51,7 +51,8 @@ header.admin-bar{background:#fff;border-bottom:1px solid var(--border);position:
 
 /* KPI ROW */
 .kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1rem}
-@media(min-width:900px){.kpi-row{grid-template-columns:repeat(5,1fr)}}
+.kpi-card.kpi-due{grid-column:span 2}
+@media(min-width:900px){.kpi-row{grid-template-columns:repeat(5,1fr)}.kpi-card.kpi-due{grid-column:auto}}
 .kpi-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;box-shadow:0 6px 18px -14px rgba(10,22,51,.1)}
 .kpi-card .lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .kpi-card .val{font-size:1.55rem;font-weight:800;color:var(--navy);margin:.2rem 0 0;line-height:1.15}
@@ -79,7 +80,7 @@ header.admin-bar{background:#fff;border-bottom:1px solid var(--border);position:
 .search-box input{width:100%;height:2.55rem;padding-left:2.45rem;padding-right:.9rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);font-size:13px;outline:none;font-family:inherit}
 .search-box input:focus{border-color:var(--gold);background:#fff}
 .filter-row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-.select{height:2.45rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);padding:0 .85rem;font-size:12.5px;outline:none;cursor:pointer;font-family:inherit;color:var(--navy)}
+.select{height:2.45rem;line-height:2.45rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);padding:0 .85rem;font-size:12.5px;outline:none;cursor:pointer;font-family:inherit;color:var(--navy);vertical-align:middle}
 .btn{display:inline-flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.35rem;border-radius:999px;border:1px solid var(--border);padding:0 .9rem;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .16s;text-decoration:none;font-family:inherit;background:#fff;color:var(--navy);white-space:nowrap}
 .btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.soft{background:var(--bg-soft);color:var(--navy)}
@@ -129,7 +130,7 @@ tr:hover td{background:#faf8f2}
 .act-pill.call{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .act-pill.call:hover{background:#2563eb;color:#fff}
 
-.stage-select{height:2rem;border-radius:999px;border:1px solid var(--border);padding:0 .65rem;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;outline:none}
+.stage-select{height:2rem;line-height:2rem;border-radius:999px;border:1px solid var(--border);padding:0 .65rem;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;outline:none;vertical-align:middle}
 .st-New{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .st-Contacted{background:#fefce8;color:#a16207;border-color:#fde047}
 .st-Demo{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
@@ -271,7 +272,7 @@ tr:hover td{background:#faf8f2}
         <p class="val" id="kpiOnboarded">0</p>
         <span class="sub" id="kpiConvSub">0% conversion</span>
       </div>
-      <div class="kpi-card" style="grid-column:span 2 / auto">
+      <div class="kpi-card kpi-due">
         <span class="lbl">Follow-ups Due</span>
         <p class="val" id="kpiDue">0</p>
         <span class="sub" id="kpiDueSub">Action needed today</span>
