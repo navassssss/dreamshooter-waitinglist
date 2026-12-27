@@ -69,6 +69,16 @@ function applyLeadUpdates(existing, updates) {
   if (typeof updates.priority === "string") next.priority = normalizePriority(updates.priority);
   if (typeof updates.notes === "string") next.notes = updates.notes.trim();
   if (typeof updates.followUpAt === "string") next.followUpAt = updates.followUpAt.trim();
+  if (updates.dealValue !== undefined && updates.dealValue !== null && updates.dealValue !== "") {
+    const num = Number(updates.dealValue);
+    next.dealValue = Number.isFinite(num) && num >= 0 ? Math.round(num) : 0;
+  } else if (updates.dealValue === "") {
+    next.dealValue = 0;
+  }
+  if (Array.isArray(updates.tags)) {
+    next.tags = updates.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 10);
+  }
+  if (typeof updates.lastContactedAt === "string") next.lastContactedAt = updates.lastContactedAt.trim();
   next.updatedAt = now;
 
   const activities = Array.isArray(existing.activities) ? existing.activities.slice(0, 19) : [];
@@ -167,19 +177,106 @@ export async function onRequestPost(context) {
           if (allLeads[i] && ids.has(allLeads[i].id)) {
             allLeads[i] = applyLeadUpdates(allLeads[i], {
               status: data.status,
-              priority: data.priority
+              priority: data.priority,
+              tags: Array.isArray(data.tags) ? Array.from(new Set([...(allLeads[i].tags || []), ...data.tags])) : undefined
             });
             updatedEntries.push(allLeads[i]);
           }
         }
         await kv.put("leads_all", JSON.stringify(allLeads));
-        // Also update individual lead:<id> records (capped safely for Workers limits)
         if (updatedEntries.length <= 40) {
           await Promise.all(updatedEntries.map(u => kv.put(`lead:${u.id}`, JSON.stringify(u))));
         }
         return jsonResponse({ success: true, updatedCount: updatedEntries.length });
       }
       return jsonResponse({ success: true, updatedCount: ids.size });
+    }
+
+    // Bulk delete leads
+    if (data.action === "bulk_delete") {
+      const url = new URL(context.request.url);
+      const key = (data.key || url.searchParams.get("key") || context.request.headers.get("x-admin-key") || "").trim();
+      const expected = await getExpectedPasscode(context);
+      if (!isAuthorized(key, expected)) {
+        return jsonResponse({ error: "Unauthorized." }, 401);
+      }
+      const ids = Array.isArray(data.ids) ? new Set(data.ids) : new Set();
+      if (ids.size === 0) {
+        return jsonResponse({ error: "No lead IDs provided." }, 400);
+      }
+      if (context.env && context.env.WAITLIST_KV) {
+        const kv = context.env.WAITLIST_KV;
+        const [indexRaw, allRaw] = await Promise.all([
+          kv.get("leads_index", { type: "json" }),
+          kv.get("leads_all", { type: "json" })
+        ]);
+        const index = (Array.isArray(indexRaw) ? indexRaw : []).filter(x => !ids.has(x));
+        const allLeads = (Array.isArray(allRaw) ? allRaw : []).filter(x => x && !ids.has(x.id));
+        await Promise.all([
+          kv.put("leads_index", JSON.stringify(index)),
+          kv.put("leads_all", JSON.stringify(allLeads))
+        ]);
+        const idArr = Array.from(ids).slice(0, 40);
+        await Promise.all(idArr.map(id => kv.delete(`lead:${id}`)));
+        return jsonResponse({ success: true, deletedCount: ids.size });
+      }
+      return jsonResponse({ success: true, deletedCount: ids.size });
+    }
+
+    // Import multiple leads from CSV
+    if (data.action === "import_leads") {
+      const url = new URL(context.request.url);
+      const key = (data.key || url.searchParams.get("key") || context.request.headers.get("x-admin-key") || "").trim();
+      const expected = await getExpectedPasscode(context);
+      if (!isAuthorized(key, expected)) {
+        return jsonResponse({ error: "Unauthorized." }, 401);
+      }
+      const items = Array.isArray(data.leads) ? data.leads : [];
+      if (!items.length) return jsonResponse({ error: "No leads to import." }, 400);
+
+      const now = new Date().toISOString();
+      const newRecords = [];
+      for (const item of items.slice(0, 200)) {
+        if (!item || !item.name || !item.whatsapp) continue;
+        newRecords.push({
+          id: item.id || `wl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name: String(item.name).trim(),
+          whatsapp: String(item.whatsapp).trim(),
+          instagram: String(item.instagram || "").trim(),
+          email: String(item.email || "").trim(),
+          studio: String(item.studio || "").trim(),
+          category: String(item.category || "Wedding Photographer").trim(),
+          status: normalizeStage(item.status),
+          priority: normalizePriority(item.priority),
+          dealValue: Number(item.dealValue) > 0 ? Math.round(Number(item.dealValue)) : 0,
+          tags: Array.isArray(item.tags) ? item.tags.slice(0, 10) : [],
+          notes: String(item.notes || "").trim(),
+          followUpAt: String(item.followUpAt || "").trim(),
+          source: String(item.source || "Import").trim(),
+          createdAt: item.createdAt || now,
+          updatedAt: now,
+          activities: [{ at: now, text: "Imported via CSV" }]
+        });
+      }
+
+      if (context.env && context.env.WAITLIST_KV && newRecords.length > 0) {
+        const kv = context.env.WAITLIST_KV;
+        const [indexRaw, allRaw] = await Promise.all([
+          kv.get("leads_index", { type: "json" }),
+          kv.get("leads_all", { type: "json" })
+        ]);
+        const index = Array.isArray(indexRaw) ? indexRaw : [];
+        const allLeads = Array.isArray(allRaw) ? allRaw : [];
+        for (const r of newRecords.slice().reverse()) {
+          index.unshift(r.id);
+          allLeads.unshift(r);
+        }
+        await Promise.all([
+          kv.put("leads_index", JSON.stringify(index)),
+          kv.put("leads_all", JSON.stringify(allLeads))
+        ]);
+      }
+      return jsonResponse({ success: true, importedCount: newRecords.length, entries: newRecords });
     }
 
     // Waitlist or manual CRM lead creation
@@ -199,6 +296,8 @@ export async function onRequestPost(context) {
       category: data.category || "Wedding Photographer",
       status: normalizeStage(data.status),
       priority: normalizePriority(data.priority),
+      dealValue: Number(data.dealValue) > 0 ? Math.round(Number(data.dealValue)) : 0,
+      tags: Array.isArray(data.tags) ? data.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 10) : [],
       notes: (data.notes || "").trim(),
       followUpAt: (data.followUpAt || "").trim(),
       source: (data.source || "Waitlist").trim(),
