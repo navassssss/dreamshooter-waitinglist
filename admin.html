@@ -525,7 +525,7 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
         <div class="f-grid">
           <div class="fld"><label>Full Name *</label><input type="text" id="editName" required /></div>
           <div class="fld"><label>Studio / Brand</label><input type="text" id="editStudio" /></div>
-          <div class="fld"><label>WhatsApp *</label><input type="text" id="editWhatsapp" required /></div>
+          <div class="fld"><label>WhatsApp</label><input type="text" id="editWhatsapp" placeholder="Optional" /></div>
           <div class="fld"><label>Instagram</label><input type="text" id="editInstagram" /></div>
           <div class="fld"><label>Email</label><input type="email" id="editEmail" /></div>
           <div class="fld">
@@ -580,7 +580,7 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
     <form id="addLeadForm" class="drawer-scroll">
       <div class="f-grid">
         <div class="fld"><label>Full Name *</label><input type="text" id="newName" required placeholder="e.g. Arjun Varma" /></div>
-        <div class="fld"><label>WhatsApp *</label><input type="text" id="newWhatsapp" required placeholder="+91 98765 43210" /></div>
+        <div class="fld"><label>WhatsApp</label><input type="text" id="newWhatsapp" placeholder="+91 98765 43210 (optional)" /></div>
         <div class="fld"><label>Studio / Brand</label><input type="text" id="newStudio" placeholder="Optional" /></div>
         <div class="fld"><label>Instagram</label><input type="text" id="newInstagram" placeholder="@handle" /></div>
         <div class="fld"><label>Category</label>
@@ -831,22 +831,36 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
     var trs = "", cards = "";
     items.forEach(function(l){
       var inits = (l.name || "WL").split(/\s+/).map(function(w){ return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
-      var waUrl = buildWaUrl(l);
-      var telUrl = "tel:" + (l.whatsapp || "").replace(/[^\d+]/g, "");
+      var hasPhone = Boolean(l.whatsapp && l.whatsapp.trim());
+      var waUrl = hasPhone ? buildWaUrl(l) : "";
+      var telUrl = hasPhone ? ("tel:" + l.whatsapp.replace(/[^\d+]/g, "")) : "";
       var ago = timeAgo(l.createdAt);
       var prio = l.priority && l.priority !== "Normal" ? '<span class="prio-dot prio-' + esc(l.priority) + '">' + esc(l.priority) + '</span>' : "";
       var tags = (l.tags || []).slice(0, 2).map(function(t){ return '<span class="tag-mini">' + esc(t) + '</span>'; }).join("");
       var due = renderDueBadge(l);
+      var igUrl = (l.instagram && l.instagram.trim()) ? (l.instagram.trim().indexOf("http") === 0 ? l.instagram.trim() : "https://instagram.com/" + l.instagram.trim().replace(/^@/, "")) : "";
+
+      var desktopContact = hasPhone
+        ? '<div style="display:flex;gap:.35rem;align-items:center"><a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">WhatsApp</a><a href="' + telUrl + '" class="lc-btn call" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">Call</a></div><div class="lc-sub" style="margin-top:.2rem">' + esc(l.whatsapp) + '</div>'
+        : (igUrl ? '<a href="' + esc(igUrl) + '" target="_blank" rel="noreferrer" class="lc-btn" style="height:1.9rem;padding:0 .6rem;font-size:11.5px">Instagram ↗</a>' : '<span class="lc-sub">No phone</span>');
 
       trs += '<tr class="lead-row" data-open="' + esc(l.id) + '">'
         + '<td onclick="event.stopPropagation()"><input type="checkbox" data-chk="' + esc(l.id) + '"' + (selectedIds[l.id] ? ' checked' : '') + ' /></td>'
         + '<td><div class="lc-identity"><span class="avatar">' + esc(inits) + '</span><div><div class="lc-name">' + esc(l.name) + prio + '</div><div class="lc-sub">' + esc(l.studio || l.category || "Photographer") + '</div>' + (tags ? '<div>' + tags + '</div>' : '') + '</div></div></td>'
-        + '<td onclick="event.stopPropagation()"><div style="display:flex;gap:.35rem;align-items:center"><a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">WhatsApp</a><a href="' + telUrl + '" class="lc-btn call" style="height:1.9rem;padding:0 .6rem;font-size:11.5px" data-contacted="' + esc(l.id) + '">Call</a></div><div class="lc-sub" style="margin-top:.2rem">' + esc(l.whatsapp) + '</div></td>'
+        + '<td onclick="event.stopPropagation()">' + desktopContact + '</td>'
         + '<td><span class="stage-pill ' + stageClass(l.status) + '">' + esc(l.status) + '</span></td>'
         + '<td><strong>' + (l.dealValue ? fmtMoney(l.dealValue) : '<span style="color:var(--muted);font-weight:400">—</span>') + '</strong></td>'
         + '<td>' + (due || '') + (l.notes ? '<div class="lc-sub" style="max-width:13rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(l.notes) + '</div>' : (!due ? '<span class="lc-sub">—</span>' : '')) + '</td>'
         + '<td><span class="lc-sub">' + ago + '</span></td>'
         + '</tr>';
+
+      var mobileActions = hasPhone
+        ? '<div class="lc-actions" onclick="event.stopPropagation()">'
+          + '<a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
+          + '<a href="' + telUrl + '" class="lc-btn call" data-contacted="' + esc(l.id) + '">Call</a>'
+          + '<button type="button" class="lc-btn" data-copy="' + esc(l.whatsapp) + '">Copy</button>'
+          + '</div>'
+        : (igUrl ? '<div class="lc-actions" style="grid-template-columns:1fr" onclick="event.stopPropagation()"><a href="' + esc(igUrl) + '" target="_blank" rel="noreferrer" class="lc-btn">Instagram ↗</a></div>' : '');
 
       cards += '<div class="lead-card" data-open="' + esc(l.id) + '">'
         + '<div class="lc-top">'
@@ -854,12 +868,8 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
         + '<span class="stage-pill ' + stageClass(l.status) + '">' + esc(l.status) + '</span>'
         + '</div>'
         + (l.notes ? '<div class="lc-sub" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(l.notes) + '</div>' : '')
-        + '<div class="lc-actions" onclick="event.stopPropagation()">'
-        + '<a href="' + waUrl + '" target="_blank" rel="noreferrer" class="lc-btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
-        + '<a href="' + telUrl + '" class="lc-btn call" data-contacted="' + esc(l.id) + '">Call</a>'
-        + '<button type="button" class="lc-btn" data-copy="' + esc(l.whatsapp) + '">Copy</button>'
-        + '</div>'
-        + '<div class="lc-meta"><span>' + esc(l.whatsapp) + ' · ' + ago + '</span>' + (due || '') + '</div>'
+        + mobileActions
+        + '<div class="lc-meta"><span>' + esc(l.whatsapp || l.instagram || "No phone") + ' · ' + ago + '</span>' + (due || '') + '</div>'
         + '</div>';
     });
 
@@ -878,7 +888,7 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
         return '<div class="k-card" draggable="true" data-drag-id="' + esc(l.id) + '" data-open="' + esc(l.id) + '">'
           + '<div class="lc-name" style="font-size:13px">' + esc(l.name) + prio + '</div>'
           + '<div class="lc-sub">' + esc(l.studio || l.category || "Photographer") + (l.dealValue ? ' · <strong>' + fmtMoney(l.dealValue) + '</strong>' : '') + '</div>'
-          + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;font-size:11px;color:var(--muted)"><span>' + esc(l.whatsapp) + '</span>' + renderDueBadge(l) + '</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;font-size:11px;color:var(--muted)"><span>' + esc(l.whatsapp || l.instagram || "No phone") + '</span>' + renderDueBadge(l) + '</div>'
           + '</div>';
       }).join("");
       return '<div class="k-col" data-drop-stage="' + esc(st) + '">'
@@ -938,8 +948,9 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
     document.getElementById("editNotes").value = l.notes || "";
     document.getElementById("editActivityNote").value = "";
 
-    var phone = (l.whatsapp || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
-    var tel = (l.whatsapp || "").replace(/[^\d+]/g, "");
+    var hasPhone = Boolean(l.whatsapp && l.whatsapp.trim());
+    var phone = hasPhone ? l.whatsapp.replace(/[^\d+]/g, "").replace(/^\+/, "") : "";
+    var tel = hasPhone ? l.whatsapp.replace(/[^\d+]/g, "") : "";
     var fn = l.name ? l.name.split(" ")[0] : "there";
     var igHtml = "";
     if (l.instagram && l.instagram.trim()) {
@@ -947,11 +958,12 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
       var igUrl = ig.indexOf("http") === 0 ? ig : "https://instagram.com/" + ig.replace(/^@/, "");
       igHtml = '<a href="' + esc(igUrl) + '" target="_blank" rel="noreferrer" class="btn">Instagram ↗</a>';
     }
-    document.getElementById("quickConnectRow").innerHTML =
-      '<a href="https://wa.me/' + phone + '?text=' + encodeURIComponent("Hi " + fn + "! Thanks for joining Dreamshooter. Ready for a quick walkthrough on https://dreamshooter.grooci.com/ ?") + '" target="_blank" rel="noreferrer" class="btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
-      + '<a href="tel:' + tel + '" class="btn call" data-contacted="' + esc(l.id) + '">Call</a>'
-      + '<button type="button" class="btn" data-copy="' + esc(l.whatsapp) + '">Copy #</button>'
-      + igHtml;
+    var phoneBtns = hasPhone
+      ? '<a href="https://wa.me/' + phone + '?text=' + encodeURIComponent("Hi " + fn + "! Thanks for joining Dreamshooter. Ready for a quick walkthrough on https://dreamshooter.grooci.com/ ?") + '" target="_blank" rel="noreferrer" class="btn wa" data-contacted="' + esc(l.id) + '">WhatsApp</a>'
+        + '<a href="tel:' + tel + '" class="btn call" data-contacted="' + esc(l.id) + '">Call</a>'
+        + '<button type="button" class="btn" data-copy="' + esc(l.whatsapp) + '">Copy #</button>'
+      : "";
+    document.getElementById("quickConnectRow").innerHTML = (phoneBtns + igHtml) || '<span style="font-size:12.5px;color:var(--muted)">No phone or Instagram added yet</span>';
 
     var acts = Array.isArray(l.activities) && l.activities.length ? l.activities : [{ at: l.createdAt, text: "Joined waitlist" }];
     document.getElementById("activityList").innerHTML = acts.map(function(a){
@@ -1218,13 +1230,13 @@ details.more-details[open] summary{margin-bottom:.85rem;padding-bottom:.6rem;bor
       if (lines.length < 2) { showToast("CSV needs header + 1 row"); return; }
       var h = lines[0].split(",").map(function(x){ return x.replace(/^"|"$/g, "").trim().toLowerCase(); });
       var iN = h.findIndex(function(x){ return x.indexOf("name") !== -1; }), iW = h.findIndex(function(x){ return x.indexOf("whatsapp") !== -1 || x.indexOf("phone") !== -1; });
-      if (iN === -1 || iW === -1) { showToast("CSV needs Name & WhatsApp columns"); return; }
+      if (iN === -1) { showToast("CSV needs a Name column"); return; }
       var iI = h.findIndex(function(x){ return x.indexOf("insta") !== -1; }), iS = h.findIndex(function(x){ return x.indexOf("studio") !== -1; });
       var imp = [];
       for (var i = 1; i < lines.length && imp.length < 200; i++) {
         var cols = lines[i].split(",").map(function(c){ return c.replace(/^"|"$/g, "").trim(); });
-        if (!cols[iN] || !cols[iW]) continue;
-        imp.push({ id: "wl_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5), name: cols[iN], whatsapp: cols[iW], instagram: iI !== -1 ? cols[iI] : "", studio: iS !== -1 ? cols[iS] : "", status: "New", priority: "Normal", source: "Import", createdAt: new Date().toISOString() });
+        if (!cols[iN]) continue;
+        imp.push({ id: "wl_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5), name: cols[iN], whatsapp: iW !== -1 ? (cols[iW] || "") : "", instagram: iI !== -1 ? cols[iI] : "", studio: iS !== -1 ? cols[iS] : "", status: "New", priority: "Normal", source: "Import", createdAt: new Date().toISOString() });
       }
       if (!imp.length) { showToast("No valid rows"); return; }
       saveLeads(imp.concat(getLeads())); updateKpis(); renderTable(); showToast("Imported " + imp.length + " leads");

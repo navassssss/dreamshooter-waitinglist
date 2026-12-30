@@ -237,11 +237,11 @@ export async function onRequestPost(context) {
       const now = new Date().toISOString();
       const newRecords = [];
       for (const item of items.slice(0, 200)) {
-        if (!item || !item.name || !item.whatsapp) continue;
+        if (!item || !item.name || !String(item.name).trim()) continue;
         newRecords.push({
           id: item.id || `wl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           name: String(item.name).trim(),
-          whatsapp: String(item.whatsapp).trim(),
+          whatsapp: String(item.whatsapp || "").trim(),
           instagram: String(item.instagram || "").trim(),
           email: String(item.email || "").trim(),
           studio: String(item.studio || "").trim(),
@@ -280,8 +280,8 @@ export async function onRequestPost(context) {
     }
 
     // Waitlist or manual CRM lead creation
-    if (!data.name || !data.name.trim() || !data.whatsapp || !data.whatsapp.trim()) {
-      return jsonResponse({ error: "Name and WhatsApp number are required fields." }, 400);
+    if (!data.name || !data.name.trim()) {
+      return jsonResponse({ error: "Name is required." }, 400);
     }
 
     const now = new Date().toISOString();
@@ -289,7 +289,7 @@ export async function onRequestPost(context) {
     const record = {
       id,
       name: data.name.trim(),
-      whatsapp: data.whatsapp.trim(),
+      whatsapp: (data.whatsapp || "").trim(),
       instagram: (data.instagram || "").trim(),
       email: (data.email || "").trim(),
       studio: (data.studio || "").trim(),
